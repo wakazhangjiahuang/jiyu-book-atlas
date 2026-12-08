@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>__ATLAS_DOC_TITLE__</title>
+<style>
+  :root {
+    --ui-bg: #f2f2f5;
+    --ui-sidebar: #ffffff;
+    --ui-border: rgba(0, 0, 0, 0.085);
+    --ui-text: #1d1d1f;
+    --ui-muted: #6e6e73;
+    --ui-chip: #f5f5f7;
+    --ui-accent: #1d1d1f;
+
+    /* Page theme tokens (injected dynamically by JS) */
+    --paper: #f7f4ec;
+    --surface: #efeae0;
+    --card: #ffffff;
+    --card-border: #dcd5c6;
+    --ink: #1f1c18;
+    --ink2: #4a4339;
+    --ink-dim: #6e6558;
+    --accent: #b83b28;
+    --accent2: #2c6478;
+    --accent3: #9e6b24;
+    --active-bg: #231e19;
+    --active-fg: #fdfaf3;
+    --active-sub: #ded5c5;
+    --active-border: #b83b28;
+    --spine: #b83b28;
+
+    --font-title: 'Songti SC','STSong','Noto Serif SC','SimSun',serif;
+    --font-body: 'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ===== App Shell: Minimalist Apple Left Sidebar + Right Stage ===== */
+  .app-shell {
+    display: flex; width: 100vw; height: 100vh; overflow: hidden;
+  }
+
+  .sidebar {
+    width: 284px; flex: 0 0 284px; height: 100vh;
+    background: var(--ui-sidebar);
+    border-right: 1px solid var(--ui-border);
+    display: flex; flex-direction: column;
+    padding: 16px 16px 14px;
+    gap: 13px;
+    overflow-y: auto;
+    user-select: none;
+    z-index: 20;
+  }
+
+  .sidebar-brand {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ui-border);
+    color: #161817;
+  }
+  .sidebar-brand .brand-svg { width: 148px; height: auto; display: block; }
+  .brand-tag {
+    font-size: 10.5px; font-weight: 600; color: var(--ui-muted);
+    background: var(--ui-chip); padding: 3px 7px; border-radius: 6px;
+    letter-spacing: 0.4px;
+  }
+
+  .ctrl-section { display: flex; flex-direction: column; gap: 7px; }
+  .ctrl-label {
+    font-size: 11px; font-weight: 600; color: var(--ui-muted);
+    letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .play-row { display: grid; grid-template-columns: 1.45fr 1fr; gap: 7px; }
+  .btn {
+    appearance: none; border: 1px solid var(--ui-border);
+    background: var(--ui-chip); color: var(--ui-text);
+    border-radius: 9px; height: 34px; padding: 0 10px;
+    font-size: 12.5px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    transition: background .16s ease, transform .12s ease, border-color .16s ease;
+    font-family: inherit;
+  }
+  .btn:hover { background: #eaeaef; }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: #1d1d1f; color: #ffffff; border-color: #1d1d1f;
+  }
+  .btn-primary:hover { background: #323236; }
+  .btn-primary.playing { background: #b83b28; border-color: #b83b28; }
+  .btn-primary.playing:hover { background: #9e3020; }
+
+  .nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+  .page-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
+  }
+  .pg-btn {
+    height: 29px; border-radius: 7px; border: 1px solid var(--ui-border);
+    background: var(--ui-chip); color: var(--ui-text);
+    font-size: 11.5px; font-weight: 600; cursor: pointer;
+    transition: all .15s ease; font-variant-numeric: tabular-nums;
+  }
+  .pg-btn:hover { background: #e8e8ed; }
+  .pg-btn.active {
+    background: #1d1d1f; color: #ffffff; border-color: #1d1d1f;
+  }
+
+  .dur-row {
+    display: flex; align-items: center; gap: 5px;
+  }
+  .dur-step {
+    width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--ui-border);
+    background: var(--ui-chip); font-size: 14px; font-weight: 600; cursor: pointer;
+    color: var(--ui-text);
+  }
+  .dur-val {
+    min-width: 36px; text-align: center; font-size: 12.5px; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .dur-presets {
+    display: flex; gap: 4px; flex: 1; justify-content: flex-end;
+  }
+  .chip-btn {
+    height: 26px; padding: 0 7px; border-radius: 6px;
+    border: 1px solid var(--ui-border); background: var(--ui-chip);
+    color: var(--ui-muted); font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .chip-btn.active {
+    background: #1d1d1f; color: #ffffff; border-color: #1d1d1f;
+  }
+
+  .seg-ctrl {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    background: var(--ui-chip); padding: 3px; border-radius: 9px;
+    border: 1px solid var(--ui-border);
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--ui-muted);
+    height: 27px; border-radius: 7px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .seg-btn.active {
+    background: #ffffff; color: #1d1d1f;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.09);
+  }
+
+  .apple-select {
+    width: 100%; height: 33px; border-radius: 8px;
+    border: 1px solid var(--ui-border); background: var(--ui-chip);
+    color: var(--ui-text); padding: 0 10px; font-size: 12px; font-weight: 500;
+    font-family: inherit; cursor: pointer; outline: none;
+  }
+  .apple-select:focus { border-color: #1d1d1f; background: #fff; }
+
+  .sidebar-spacer { flex: 1; min-height: 4px; }
+  .btn-fs {
+    width: 100%; height: 38px; border-radius: 10px;
+    background: #1d1d1f; color: #ffffff; border: none;
+    font-size: 12.5px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background .16s ease;
+  }
+  .btn-fs:hover { background: #333338; }
+  .shortcut-hint {
+    font-size: 10.5px; color: var(--ui-muted); text-align: center; line-height: 1.45;
+  }
+
+  /* ===== Pure Zero-UI Fullscreen Mode ===== */
+  body.is-fs .sidebar { display: none !important; }
+  body.is-fs .stage-wrap {
+    width: 100vw; height: 100vh; padding: 14px;
+    background: #0d0e11;
+  }
+  .fs-toast {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-10px);
+    background: rgba(24, 24, 27, 0.88); color: #f4f4f5;
+    padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.3px; opacity: 0; pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease; z-index: 999;
+    backdrop-filter: blur(10px);
+  }
+  .fs-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== Right Display Stage ===== */
+  .stage-wrap {
+    flex: 1; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px 22px;
+    perspective: 1800px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Book Page Sheet Container — Sized to ALWAYS fit inside viewport without scrollbars */
+  .book-sheet {
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 14px;
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.14),
+      0 2px 8px rgba(0, 0, 0, 0.06),
+      inset 4px 0 0 var(--spine);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform-origin: left center;
+    transition: background .35s ease, color .35s ease;
+    font-family: var(--font-body);
+  }
+
+  /* Aspect ratios strictly locked to viewport bounds */
+  .stage-wrap[data-aspect="a4"] .book-sheet {
+    height: min(calc(100vh - 36px), 980px);
+    aspect-ratio: 210 / 297;
+    max-width: calc(100vw - 328px);
+  }
+  body.is-fs .stage-wrap[data-aspect="a4"] .book-sheet {
+    height: calc(100vh - 28px);
+    max-width: calc(100vw - 28px);
+  }
+
+  .stage-wrap[data-aspect="16:9"] .book-sheet {
+    width: min(calc(100vw - 328px), 1180px);
+    aspect-ratio: 16 / 9;
+    max-height: calc(100vh - 36px);
+  }
+  body.is-fs .stage-wrap[data-aspect="16:9"] .book-sheet {
+    width: min(calc(100vw - 28px), 1440px);
+    max-height: calc(100vh - 28px);
+  }
+
+  .stage-wrap[data-aspect="9:16"] .book-sheet {
+    height: min(calc(100vh - 36px), 960px);
+    aspect-ratio: 9 / 16;
+    max-width: calc(100vw - 328px);
+  }
+  body.is-fs .stage-wrap[data-aspect="9:16"] .book-sheet {
+    height: calc(100vh - 28px);
+    max-width: calc(100vw - 28px);
+  }
+
+  /* Tactile 3D Book-Flip Transitions */
+  .book-sheet.flip-out {
+    animation: bookFlipOut 0.42s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+  }
+  .book-sheet.flip-in {
+    animation: bookFlipIn 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes bookFlipOut {
+    0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    100% { transform: rotateY(-18deg) translateX(-18px) scale(0.97); opacity: 0; }
+  }
+  @keyframes bookFlipIn {
+    0% { transform: rotateY(22deg) translateX(22px) scale(0.97); opacity: 0; }
+    100% { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+  }
+
+  /* ===== Standard Page Chrome (Header / Main / Insight / Footer) ===== */
+  .pg-header {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 22px 9px 26px;
+    border-bottom: 1px solid var(--card-border);
+    font-size: clamp(10.5px, 1.25vh, 12.5px);
+  }
+  .pg-header-slogan {
+    color: var(--accent); font-weight: 700; letter-spacing: 0.2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pg-header-right {
+    display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  }
+  .pg-header-logo { color: var(--ink); opacity: 0.82; display: flex; align-items: center; }
+  .pg-header-logo .brand-svg { height: 18px; width: auto; }
+  .pg-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; font-weight: 700; color: var(--ink-dim);
+  }
+
+  .pg-body {
+    flex: 1 1 auto; min-height: 0;
+    display: flex; flex-direction: column;
+    padding: 12px 22px 10px 26px;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .pg-head-block {
+    flex: 0 0 auto; display: flex; flex-direction: column; gap: 5px;
+  }
+  .pg-title-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .pg-title {
+    font-family: var(--font-title);
+    font-size: clamp(17px, 2.35vh, 25px);
+    font-weight: 800; line-height: 1.24; color: var(--ink);
+    letter-spacing: -0.2px;
+  }
+  .pg-badge {
+    display: inline-flex; align-items: center;
+    padding: 2px 9px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--card-border);
+    color: var(--accent2); font-size: clamp(10px, 1.1vh, 11.5px); font-weight: 700;
+    white-space: nowrap;
+  }
+  .pg-hook {
+    font-size: clamp(11.5px, 1.38vh, 13.5px);
+    line-height: 1.48; color: var(--ink2);
+  }
+
+  /* ===== Dual-Layer Hybrid Diagram Stage ===== */
+  .diagram-stage {
+    flex: 1 1 auto; min-height: 0;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+  }
+  .motion-canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .diagram-layer {
+    position: relative; z-index: 2;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    min-height: 0;
+  }
+
+  /* ===== Universal Semantic Node Card with Guaranteed Contrast ===== */
+  .d-node {
+    background: var(--card);
+    border: 1.5px solid var(--card-border);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 7px 10px;
+    transition: background .35s ease, color .35s ease, border-color .35s ease,
+                opacity .35s ease, transform .35s cubic-bezier(0.22,1,0.36,1), box-shadow .35s ease;
+    cursor: pointer;
+    position: relative;
+  }
+  .d-node .n-kicker {
+    font-size: clamp(9.5px, 1.05vh, 11px); font-weight: 700;
+    color: var(--accent); letter-spacing: 0.3px; line-height: 1.25;
+  }
+  .d-node .n-kicker.c2 { color: var(--accent2); }
+  .d-node .n-kicker.c3 { color: var(--accent3); }
+  .d-node .n-title {
+    font-size: clamp(11.5px, 1.42vh, 14px); font-weight: 700;
+    color: var(--ink); line-height: 1.28;
+  }
+  .d-node .n-desc {
+    font-size: clamp(10px, 1.15vh, 12px);
+    color: var(--ink2); line-height: 1.38; margin-top: 2px;
+  }
+
+  /* Dimmed (upcoming) vs Visited vs Active Spotlight — NEVER unreadable! */
+  .d-node.is-upcoming { opacity: 0.72; }
+  .d-node.is-visited { opacity: 0.92; }
+  .d-node.is-active {
+    opacity: 1;
+    background: var(--active-bg);
+    border-color: var(--active-border);
+    color: var(--active-fg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    transform: translateY(-1px);
+  }
+  .d-node.is-active .n-kicker,
+  .d-node.is-active .n-kicker.c2,
+  .d-node.is-active .n-kicker.c3 { color: var(--active-border); }
+  .d-node.is-active .n-title { color: var(--active-fg); }
+  .d-node.is-active .n-desc { color: var(--active-sub); }
+
+  /* Entrance Choreography States */
+  .d-anim { opacity: 0; }
+  .d-anim.entered { animation: var(--enter-anim, nodeFadeUp) 0.55s cubic-bezier(0.22,1,0.36,1) forwards; }
+  @keyframes nodeFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes nodeSlideLeft {
+    from { opacity: 0; transform: translateX(-14px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes nodeScalePop {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes nodeDropIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Bottom Insight Callout ===== */
+  .pg-insight {
+    flex: 0 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: clamp(11px, 1.3vh, 13px);
+    line-height: 1.46;
+    color: var(--ink);
+  }
+  .pg-insight strong { color: var(--accent); margin-right: 4px; }
+
+  /* ===== Page Footer ===== */
+  .pg-footer {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 22px 10px 26px;
+    border-top: 1px solid var(--card-border);
+    font-size: clamp(9.5px, 1.08vh, 11px);
+    line-height: 1.35;
+  }
+  .pg-footer-left { font-weight: 700; color: var(--ink); }
+  .pg-footer-right { color: var(--ink-dim); text-align: right; }
+
+  /* =====================================================================
+     PAGE 01: BESPOKE HARDCOVER POSTER (Immune to handwriting font swap)
+     ===================================================================== */
+  .cover-sheet {
+    position: relative; width: 100%; height: 100%;
+    background: #101214; color: #f6f1e6;
+    display: flex; flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif !important;
+  }
+  .cover-bg-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.44; filter: contrast(1.06) brightness(0.92);
+    z-index: 0;
+  }
+  .cover-scrim {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg,
+      rgba(12,14,17,0.86) 0%,
+      rgba(12,14,17,0.52) 38%,
+      rgba(12,14,17,0.42) 64%,
+      rgba(12,14,17,0.92) 100%);
+  }
+  .cover-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 2; pointer-events: none;
+  }
+  .cover-content {
+    position: relative; z-index: 3;
+    height: 100%; display: flex; flex-direction: column;
+  }
+  .cover-header {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 22px 10px 26px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    font-size: clamp(10.5px, 1.25vh, 12.5px);
+  }
+  .cover-header .slogan { color: #e6b85c; font-weight: 700; }
+  .cover-header .brand-svg { height: 18px; width: auto; color: #f5f2ea; }
+  .cover-top {
+    flex: 0 0 auto;
+    padding: 20px 26px 0;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .cover-kicker-row {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cover-kicker-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #d95436;
+    box-shadow: 0 0 8px rgba(217,84,54,0.75);
+  }
+  .cover-kicker {
+    font-size: clamp(10.5px, 1.2vh, 12px); font-weight: 700;
+    letter-spacing: 2px; color: #e6b85c;
+  }
+  .cover-title-lockup {
+    display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  }
+  .cover-h1 {
+    font-family: 'Songti SC','STSong','Noto Serif SC',serif !important;
+    font-size: clamp(46px, 7.2vh, 72px);
+    font-weight: 900; letter-spacing: 6px; line-height: 1.02;
+    color: #fffaf0;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.45);
+  }
+  .cover-sub {
+    font-size: clamp(11px, 1.3vh, 13px); font-weight: 700;
+    letter-spacing: 3.2px; color: rgba(230,184,92,0.92);
+  }
+  .cover-hook-lead {
+    font-size: clamp(14px, 1.85vh, 18px); font-weight: 800; line-height: 1.38;
+    color: #fffaf0; letter-spacing: 0.2px;
+  }
+  .cover-hook {
+    max-width: 96%;
+    font-size: clamp(12px, 1.45vh, 14px); line-height: 1.54;
+    color: rgba(246,241,230,0.86);
+  }
+  .cover-hook em {
+    font-style: normal; color: #f6d38b; font-weight: 700;
+  }
+  .cover-meta-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px;
+  }
+  .cover-aud {
+    display: inline-flex; align-items: center;
+    padding: 4px 11px; border-radius: 999px;
+    border: 1px solid rgba(230,184,92,0.52);
+    background: rgba(18,20,24,0.74);
+    color: #f3d085; font-size: clamp(10px, 1.15vh, 11.8px); font-weight: 600;
+  }
+  .cover-stat {
+    display: inline-flex; align-items: center;
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06);
+    color: rgba(246,241,230,0.88); font-size: clamp(10px, 1.12vh, 11.5px); font-weight: 600;
+  }
+  .cover-bottom {
+    margin-top: auto;
+    padding: 0 26px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .cover-pillars {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .cover-pillar {
+    background: rgba(20,23,28,0.78);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px; padding: 9px 11px;
+    backdrop-filter: blur(8px);
+    transition: all .3s ease; cursor: pointer;
+  }
+  .cover-pillar.is-active {
+    background: rgba(46,37,22,0.92);
+    border-color: #e6b85c;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .cover-pillar .cp-t { font-size: clamp(11.5px, 1.35vh, 13.5px); font-weight: 700; color: #f6d38b; }
+  .cover-pillar .cp-d { font-size: clamp(10px, 1.12vh, 11.5px); color: rgba(245,240,230,0.85); line-height: 1.38; margin-top: 3px; }
+  .cover-footer {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: clamp(9.5px, 1.05vh, 11px); color: rgba(240,234,220,0.72);
+  }
+  .cover-footer strong { color: #fffaf0; }
+
+  /* =====================================================================
+     PAGE 02: MINDMAP (3-Column Tree + Dedicated Bottom Cycle Strip)
+     ===================================================================== */
+  .p02-wrap {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 100%; gap: 10px;
+  }
+  .p02-tree {
+    flex: 1 1 auto; min-height: 0;
+    display: grid; grid-template-columns: 0.72fr 1.15fr 1.65fr;
+    gap: 14px; align-items: center;
+  }
+  .p02-root {
+    text-align: center; padding: 14px 8px;
+    border-width: 2px; border-color: var(--accent);
+  }
+  .p02-root .n-title { font-size: clamp(16px, 2.2vh, 22px); font-family: var(--font-title); }
+  .p02-branches, .p02-leaves {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 100%; gap: 8px;
+  }
+  .p02-branch {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+  }
+  .p02-leaf-group {
+    flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .p02-leaf {
+    padding: 4px 8px; border-radius: 7px; font-size: clamp(10px, 1.12vh, 11.8px);
+    line-height: 1.3; display: flex; align-items: center; gap: 6px;
+  }
+  .p02-dot {
+    width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px;
+    background: var(--accent);
+  }
+  .p02-dot.c2 { background: var(--accent2); }
+  .p02-dot.c3 { background: var(--accent3); }
+  .p02-cycle {
+    flex: 0 0 auto;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+    padding: 8px 10px; border-radius: 9px;
+    background: var(--card); border: 1.5px solid var(--card-border);
+  }
+  .p02-cstep {
+    text-align: center; font-size: clamp(10px, 1.15vh, 12px);
+    font-weight: 700; color: var(--ink);
+    padding: 4px 4px; border-radius: 6px;
+    background: var(--surface);
+  }
+  .p02-cycle.is-active .p02-cstep {
+    background: rgba(255,255,255,0.12); color: var(--active-fg);
+  }
+
+  /* =====================================================================
+     PAGE 03: FISHBONE (Top Causes -> Middle Spine & Head -> Bottom 4 Systems)
+     ===================================================================== */
+  .p03-grid {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 100%; gap: 10px;
+  }
+  .p03-top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .p03-mid {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: center;
+    padding: 2px 0;
+  }
+  .p03-spine-box { text-align: center; border-width: 2px; padding: 9px 12px; }
+  .p03-head-box { text-align: center; border-width: 2px; border-color: var(--accent2); padding: 9px 10px; }
+  .p03-bot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+
+  /* =====================================================================
+     PAGE 04: 3-SWIMLANE 5-STEP PROCESS (Lane Title ABOVE Cards, Zero Overlap)
+     ===================================================================== */
+  .p04-lanes {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 100%; gap: 8px;
+  }
+  .p04-lane {
+    flex: 1 1 auto; display: flex; flex-direction: column; gap: 5px;
+    padding: 7px 10px 8px 13px; border-radius: 10px;
+    background: rgba(127,127,127,0.06);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--accent);
+    justify-content: center;
+  }
+  .p04-lane.l2 { border-left-color: var(--accent3); }
+  .p04-lane.l3 { border-left-color: var(--accent2); }
+  .p04-lane-tag {
+    font-size: clamp(9.5px, 1.05vh, 11px); font-weight: 800;
+    color: var(--accent); letter-spacing: 0.4px;
+  }
+  .p04-lane.l2 .p04-lane-tag { color: var(--accent3); }
+  .p04-lane.l3 .p04-lane-tag { color: var(--accent2); }
+  .p04-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .p04-loop-bar {
+    flex: 0 0 auto; text-align: center;
+    padding: 5px 10px; border-radius: 8px;
+    border: 1.5px dashed var(--accent3);
+    font-size: clamp(10px, 1.12vh, 11.5px); font-weight: 700; color: var(--ink2);
+    background: var(--card);
+  }
+
+  /* =====================================================================
+     PAGE 05: CREDIBILITY SCORE MATRIX + CONFLICT DECISION TREE
+     ===================================================================== */
+  .p05-wrap {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 100%; gap: 10px;
+  }
+  .p05-bars { display: flex; flex-direction: column; gap: 7px; }
+  .p05-metric {
+    display: flex; flex-direction: column; gap: 4px; padding: 7px 10px;
+  }
+  .p05-m-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .p05-m-name { font-size: clamp(11.5px, 1.35vh, 13.5px); font-weight: 700; min-width: 72px; }
+  .p05-track {
+    flex: 1; height: 9px; border-radius: 999px;
+    background: var(--surface); overflow: hidden; border: 1px solid var(--card-border);
+  }
+  .p05-fill {
+    height: 100%; border-radius: 999px; background: var(--accent);
+    transition: width 0.8s cubic-bezier(0.22,1,0.36,1);
+  }
+  .p05-fill.c2 { background: var(--accent2); }
+  .p05-fill.c3 { background: var(--accent3); }
+  .p05-gate-row { display: flex; justify-content: center; }
+  .p05-gate {
+    padding: 7px 18px; border-radius: 999px;
+    border: 2px solid var(--accent); text-align: center;
+    font-size: clamp(11.5px, 1.35vh, 13.5px); font-weight: 800;
+  }
+  .p05-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* =====================================================================
+     PAGE 06: 5-AXIS RADAR (1:1 Pixel-Locked Canvas Box) + MATCHING MATRIX
+     ===================================================================== */
+  .p06-wrap {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 100%; gap: 8px;
+  }
+  .p06-radar-box {
+    flex: 1 1 42%; min-height: 130px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .p06-matrix { display: flex; flex-direction: column; gap: 4px; }
+  .p06-row {
+    display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center;
+    padding: 5px 10px;
+  }
+  .p06-row .n-title { font-size: clamp(11px, 1.25vh, 13px); }
+  .p06-row .n-desc { margin-top: 0; font-size: clamp(10px, 1.12vh, 11.8px); }
+  .p06-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .p06-step { text-align: center; padding: 5px 6px; font-size: clamp(10.5px, 1.18vh, 12px); font-weight: 700; }
+
+  /* =====================================================================
+     PAGE 07: 3-CIRCLE VENN (Dedicated Canvas Margin) + 5-STAGE FUNNEL
+     ===================================================================== */
+  .p07-wrap {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 100%; gap: 8px;
+  }
+  .p07-venn-box {
+    flex: 1 1 44%; min-height: 138px; position: relative;
+  }
+  .p07-funnel {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .p07-fbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 5px 12px; border-radius: 999px;
+  }
+  .p07-fbar .f-left {
+    display: flex; align-items: center; gap: 6px; font-weight: 700;
+    font-size: clamp(10.5px, 1.2vh, 12.5px); white-space: nowrap;
+  }
+  .p07-fbar .f-num { color: var(--accent); font-family: ui-monospace, monospace; }
+  .p07-fbar.is-active .f-num { color: var(--active-border); }
+  .p07-fbar .f-right {
+    font-size: clamp(9.5px, 1.08vh, 11.5px); color: var(--ink2); text-align: right;
+  }
+  .p07-fbar.is-active .f-right { color: var(--active-sub); }
+
+  /* =====================================================================
+     PAGE 08: MACHINE FORMULA + 6-NODE ORBITAL LOOP + 3 DIAGNOSTIC Qs
+     ===================================================================== */
+  .p08-wrap {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 100%; gap: 8px;
+  }
+  .p08-formula {
+    display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+    padding: 7px 10px;
+  }
+  .p08-fchip {
+    padding: 3px 9px; border-radius: 6px; background: var(--surface);
+    border: 1px solid var(--card-border); font-size: clamp(10.5px, 1.2vh, 12.5px); font-weight: 700;
+  }
+  .p08-formula.is-active .p08-fchip {
+    background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); color: var(--active-fg);
+  }
+  .p08-loop-grid {
+    flex: 1 1 auto; min-height: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr;
+    gap: 14px 12px; align-items: center;
+  }
+  .p08-node { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .p08-qs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .p08-q { text-align: center; padding: 6px 8px; }
+
+  /* =====================================================================
+     PAGE 09: SANKEY FLOW (Left 8 Tools -> Middle Canvas Ribbon -> Right 3 Pillars)
+     ===================================================================== */
+  .p09-grid {
+    display: grid; grid-template-columns: 1.28fr 0.44fr 1.05fr;
+    height: 100%; gap: 0; align-items: stretch;
+  }
+  .p09-left {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+  }
+  .p09-tool {
+    flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 3px 9px; border-left: 3.5px solid var(--accent);
+  }
+  .p09-tool.g2 { border-left-color: var(--accent2); }
+  .p09-tool.g3 { border-left-color: var(--accent3); }
+  .p09-tool .t-name {
+    font-size: clamp(10.5px, 1.2vh, 12.5px); font-weight: 700; white-space: nowrap;
+  }
+  .p09-tool .t-sub {
+    font-size: clamp(9.5px, 1.05vh, 11.2px); color: var(--ink2); text-align: right;
+  }
+  .p09-tool.is-active .t-sub { color: var(--active-sub); }
+  .p09-mid { position: relative; }
+  .p09-right {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .p09-pillar {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    padding: 10px 11px; border-width: 2px;
+  }
+
+  /* =====================================================================
+     PAGE 10: 30-DAY ROADMAP (2x2 Progressive Grid + 3 Guardrails)
+     ===================================================================== */
+  .p10-wrap {
+    display: flex; flex-direction: column; justify-content: space-between;
+    height: 100%; gap: 10px;
+  }
+  .p10-grid {
+    flex: 1 1 auto; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 12px;
+  }
+  .p10-card {
+    display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px;
+  }
+  .p10-deliver {
+    margin-top: 6px; padding: 3px 8px; border-radius: 6px;
+    background: var(--surface); font-size: clamp(9.5px, 1.05vh, 11px);
+    font-weight: 700; color: var(--accent2); align-self: flex-start;
+  }
+  .p10-card.is-active .p10-deliver {
+    background: rgba(255,255,255,0.14); color: var(--active-fg);
+  }
+  .p10-gates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .p10-gate { text-align: center; padding: 7px 8px; }
+
+  /* ===== 16:9 Landscape Tweaks ===== */
+  .stage-wrap[data-aspect="16:9"] .pg-body { padding: 10px 24px 8px 28px; gap: 6px; }
+  .stage-wrap[data-aspect="16:9"] .p06-wrap {
+    display: grid; grid-template-columns: 0.92fr 1.25fr; grid-template-rows: 1fr auto; gap: 8px 14px;
+  }
+  .stage-wrap[data-aspect="16:9"] .p06-radar-box { grid-row: 1 / 3; height: 100%; }
+  .stage-wrap[data-aspect="16:9"] .p07-wrap {
+    display: grid; grid-template-columns: 0.95fr 1.2fr; gap: 14px; align-items: center;
+  }
+  .stage-wrap[data-aspect="16:9"] .p07-venn-box { height: 100%; }
+  .stage-wrap[data-aspect="16:9"] .p10-grid { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr; }
+
+  /* ===== 9:16 Vertical Compact Tweaks ===== */
+  .stage-wrap[data-aspect="9:16"] .pg-header,
+  .stage-wrap[data-aspect="9:16"] .pg-footer { padding-left: 16px; padding-right: 14px; }
+  .stage-wrap[data-aspect="9:16"] .pg-body { padding: 8px 14px 8px 16px; gap: 6px; }
+  .stage-wrap[data-aspect="9:16"] .diagram-stage { padding: 8px 9px; }
+  .stage-wrap[data-aspect="9:16"] .p02-tree { grid-template-columns: 0.55fr 1fr 1.55fr; gap: 7px; }
+  .stage-wrap[data-aspect="9:16"] .p09-grid { grid-template-columns: 1.32fr 0.3fr 0.98fr; }
+
+    /* ---------- TOPOLOGY 11: QUADRANT (2x2 四象限决策矩阵) ---------- */
+    .p11-wrap { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 10px 26px; }
+    .p11-axis-y { position: absolute; left: 4px; top: 50%; transform: translateY(-50%) rotate(-90deg); font-size: 10.5px; font-weight: 700; color: var(--ink-dim); letter-spacing: 0.08em; white-space: nowrap; }
+    .p11-axis-x { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--ink-dim); letter-spacing: 0.08em; margin-top: 2px; }
+    .p11-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; min-height: 0; }
+    .p11-cell { display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px !important; }
+    .p11-tag { display: inline-block; align-self: flex-start; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--surface); color: var(--accent2); border: 1px solid var(--card-border); margin-top: 4px; }
+    .d-node.is-active .p11-tag { background: rgba(255,255,255,0.14); color: var(--active-fg); border-color: rgba(255,255,255,0.28); }
+
+    /* ---------- TOPOLOGY 12: PYRAMID (金字塔论证与层级结构) ---------- */
+    .p12-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 6px 10px; }
+    .p12-tier { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 14px !important; margin: 0 auto; }
+    .p12-left { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .p12-lvl { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: var(--surface); color: var(--accent); border: 1px solid var(--card-border); }
+    .d-node.is-active .p12-lvl { background: rgba(255,255,255,0.16); color: var(--active-fg); border-color: rgba(255,255,255,0.3); }
+    .p12-note { width: 100%; text-align: center; font-size: 11px; font-weight: 600; padding: 6px 10px !important; }
+
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Minimalist Apple Left Control Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="演示与排印控制栏">
+    <div class="sidebar-brand">
+      <svg class="brand-svg" viewBox="0 0 218 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="技域 JIYU · CRAFT DOMAIN">
+  <rect x="2" y="4" width="36" height="36" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+  <rect x="24.5" y="9.5" width="8" height="8" rx="1" fill="#c0321b"/>
+  <path d="M18.5 12.5 V32.5 M10.5 22.5 H27.5 M18.5 23 L11.5 31.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="51" y1="9" x2="51" y2="35" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+  <text x="64" y="23.5" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif" font-size="18.5" font-weight="700" letter-spacing="3.2" fill="currentColor">技域</text>
+  <text x="64.5" y="36.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="8.6" font-weight="600" letter-spacing="2.2" fill="currentColor" fill-opacity="0.56">JIYU · CRAFT DOMAIN</text>
+</svg>
+      <span class="brand-tag">V5 精读</span>
+    </div>
+
+    <div class="ctrl-section">
+      <div class="ctrl-label"><span>翻书演示播放</span><span id="playStatusText">已暂停</span></div>
+      <div class="play-row">
+        <button class="btn btn-primary" id="btnPlay">▶ 翻书播放</button>
+        <button class="btn" id="btnReplay">↺ 重播本页</button>
+      </div>
+      <div class="nav-row">
+        <button class="btn" id="btnPrev">‹ 上一页</button>
+        <button class="btn" id="btnNext">下一页 ›</button>
+      </div>
+    </div>
+
+    <div class="ctrl-section">
+      <div class="ctrl-label"><span>章节页码</span><span id="pageIndicator">01 / 10</span></div>
+      <div class="page-grid" id="pageGrid"></div>
+    </div>
+
+    <div class="ctrl-section">
+      <div class="ctrl-label"><span>单页停留时长</span></div>
+      <div class="dur-row">
+        <button class="dur-step" id="durMinus">−</button>
+        <span class="dur-val" id="durVal">8s</span>
+        <button class="dur-step" id="durPlus">+</button>
+        <div class="dur-presets" id="durPresets">
+          <button class="chip-btn" data-sec="5">5s</button>
+          <button class="chip-btn active" data-sec="8">8s</button>
+          <button class="chip-btn" data-sec="12">12s</button>
+          <button class="chip-btn" data-sec="16">16s</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl-section">
+      <div class="ctrl-label"><span>画幅比例</span></div>
+      <div class="seg-ctrl" id="aspectCtrl">
+        <button class="seg-btn active" data-aspect="a4">A4 竖版</button>
+        <button class="seg-btn" data-aspect="16:9">16:9 横屏</button>
+        <button class="seg-btn" data-aspect="9:16">9:16 竖屏</button>
+      </div>
+    </div>
+
+    <div class="ctrl-section">
+      <div class="ctrl-label"><span>书斋色板（10 套静气配色）</span></div>
+      <select class="apple-select" id="themeSelect" aria-label="色板选择"></select>
+    </div>
+
+    <div class="ctrl-section">
+      <div class="ctrl-label"><span>手写笔记字体（封面保持原版）</span></div>
+      <select class="apple-select" id="fontSelect" aria-label="字体选择"></select>
+    </div>
+
+    <div class="sidebar-spacer"></div>
+
+    <button class="btn-fs" id="btnFullscreen">⛶ 纯净全屏录屏</button>
+    <div class="shortcut-hint">Space 播放 · ←/→ 翻页 · R 重播 · F 全屏 · Esc 退出</div>
+  </aside>
+
+  <!-- Right Book Display Stage -->
+  <main class="stage-wrap" id="stageWrap" data-aspect="a4">
+    <article class="book-sheet" id="bookSheet" aria-live="polite"></article>
+  </main>
+</div>
+
+<div class="fs-toast" id="fsToast">纯净全屏模式 · Space 播放/暂停 · ←/→ 翻页 · R 重播 · Esc 退出</div>
+
+<script>
+(() => {
+  const THEMES = [{"id": "R01", "name": "01 宣纸墨韵｜经典精读", "dark": false, "paper": "#f7f4ec", "surface": "#efeae0", "card": "#ffffff", "cardBorder": "#dcd5c6", "ink": "#1f1c18", "ink2": "#4a4339", "inkDim": "#6e6558", "accent": "#b83b28", "accent2": "#2c6478", "accent3": "#9e6b24", "activeBg": "#231e19", "activeFg": "#fdfaf3", "activeSub": "#ded5c5", "activeBorder": "#b83b28", "spine": "#b83b28"}, {"id": "R02", "name": "02 晨雾茶笺｜温润雅致", "dark": false, "paper": "#f4f6f2", "surface": "#e8ede5", "card": "#ffffff", "cardBorder": "#d0dacb", "ink": "#1b241d", "ink2": "#3e4d41", "inkDim": "#5c6d5f", "accent": "#2d6a4f", "accent2": "#a05a2c", "accent3": "#3d6b82", "activeBg": "#1d3528", "activeFg": "#f5faf6", "activeSub": "#cce0d3", "activeBorder": "#2d6a4f", "spine": "#2d6a4f"}, {"id": "R03", "name": "03 暗夜书斋｜静思沉浸", "dark": true, "paper": "#12161c", "surface": "#191f28", "card": "#202834", "cardBorder": "#323d4d", "ink": "#f2f5f9", "ink2": "#c6d0de", "inkDim": "#94a3b8", "accent": "#e5a94c", "accent2": "#5cb6d6", "accent3": "#e2725b", "activeBg": "#2e271b", "activeFg": "#fff8eb", "activeSub": "#e7d3ad", "activeBorder": "#e5a94c", "spine": "#e5a94c"}, {"id": "R04", "name": "04 羊皮手札｜复古暖调", "dark": false, "paper": "#f5eee0", "surface": "#ebe0cc", "card": "#fcf8f0", "cardBorder": "#d6c5a7", "ink": "#291f14", "ink2": "#54422f", "inkDim": "#756049", "accent": "#9e3e24", "accent2": "#3c5f6e", "accent3": "#8a621c", "activeBg": "#352618", "activeFg": "#fdf7ec", "activeSub": "#e2d0b4", "activeBorder": "#c46238", "spine": "#9e3e24"}, {"id": "R05", "name": "05 青瓷釉白｜清雅克制", "dark": false, "paper": "#f2f6f8", "surface": "#e4edf2", "card": "#ffffff", "cardBorder": "#c8dae3", "ink": "#14222b", "ink2": "#354c59", "inkDim": "#556f7d", "accent": "#1e6685", "accent2": "#b55233", "accent3": "#2d7569", "activeBg": "#163342", "activeFg": "#f2f9fc", "activeSub": "#c0dbe8", "activeBorder": "#358eb3", "spine": "#1e6685"}, {"id": "R06", "name": "06 瑞士画册｜冷灰秩序", "dark": false, "paper": "#f7f7f8", "surface": "#eceef0", "card": "#ffffff", "cardBorder": "#d4d8dd", "ink": "#15171a", "ink2": "#40454d", "inkDim": "#626973", "accent": "#c22f27", "accent2": "#255785", "accent3": "#2c7359", "activeBg": "#1a1d21", "activeFg": "#ffffff", "activeSub": "#d1d5db", "activeBorder": "#c22f27", "spine": "#c22f27"}, {"id": "R07", "name": "07 松烟墨蓝｜深夜研读", "dark": true, "paper": "#101820", "surface": "#16212c", "card": "#1d2c3a", "cardBorder": "#2f4356", "ink": "#eef4fa", "ink2": "#bed0e0", "inkDim": "#8ea8bf", "accent": "#68c2e8", "accent2": "#f0b45a", "accent3": "#6dd3a8", "activeBg": "#163647", "activeFg": "#f4fbff", "activeSub": "#bfe4f5", "activeBorder": "#68c2e8", "spine": "#68c2e8"}, {"id": "R08", "name": "08 霜林苔绿｜自然静心", "dark": true, "paper": "#141c17", "surface": "#1b261f", "card": "#223027", "cardBorder": "#344a3c", "ink": "#eff5f0", "ink2": "#c4d6c8", "inkDim": "#93ab98", "accent": "#7ec99b", "accent2": "#e5b869", "accent3": "#7bb6d4", "activeBg": "#1f3d2b", "activeFg": "#f3fcf5", "activeSub": "#c6e6d0", "activeBorder": "#7ec99b", "spine": "#7ec99b"}, {"id": "R09", "name": "09 暮霞陶土｜人文温度", "dark": false, "paper": "#f9f3ee", "surface": "#f0e5dc", "card": "#fffdfb", "cardBorder": "#decbc0", "ink": "#291c17", "ink2": "#543e36", "inkDim": "#785d53", "accent": "#b5482e", "accent2": "#356673", "accent3": "#8c6132", "activeBg": "#38211a", "activeFg": "#fff8f4", "activeSub": "#e8cdc2", "activeBorder": "#cf5c40", "spine": "#b5482e"}, {"id": "R10", "name": "10 黑金典藏｜桥水质感", "dark": true, "paper": "#141311", "surface": "#1d1b18", "card": "#26231e", "cardBorder": "#3e3930", "ink": "#f7f3ea", "ink2": "#d4cbb8", "inkDim": "#a69b86", "accent": "#dfb15b", "accent2": "#d96b52", "accent3": "#73b5bd", "activeBg": "#332a1a", "activeFg": "#fffaf0", "activeSub": "#ead9b5", "activeBorder": "#dfb15b", "spine": "#dfb15b"}];
+  const FONTS = [{"id": "F01", "name": "01 雅致书宋｜精读笔记", "title": "'Songti SC','STSong','Noto Serif SC','SimSun',serif", "body": "'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"}, {"id": "F02", "name": "02 钢笔手札｜楷体随笔", "title": "'Kaiti SC','STKaiti','KaiTi','BiauKai',serif", "body": "'Kaiti SC','STKaiti','KaiTi','PingFang SC',serif"}, {"id": "F03", "name": "03 仿宋印刻｜复古线性", "title": "'STFangsong','FangSong','Songti SC',serif", "body": "'STFangsong','FangSong','Noto Serif SC',serif"}, {"id": "F04", "name": "04 柔圆手绘｜温和手记", "title": "'Yuanti SC','STYuanti','YouYuan','PingFang SC',sans-serif", "body": "'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"}, {"id": "F05", "name": "05 报刊衬线｜深度书评", "title": "'Georgia','Noto Serif SC','Songti SC',serif", "body": "'Noto Serif SC','Songti SC','STSong',serif"}, {"id": "F06", "name": "06 苹果极简｜现代清晰", "title": "-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC',sans-serif", "body": "-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',sans-serif"}, {"id": "F07", "name": "07 铅字打字｜思辨札记", "title": "'Courier New','STFangsong','FangSong',monospace", "body": "'PingFang SC','Noto Sans SC',sans-serif"}, {"id": "F08", "name": "08 雕版明朝｜典籍气质", "title": "'Hiragino Mincho ProN','Songti SC','SimSun',serif", "body": "'Hiragino Sans GB','PingFang SC',sans-serif"}, {"id": "F09", "name": "09 行楷批注｜书页旁批", "title": "'Xingkai SC','STXingkai','Kaiti SC','KaiTi',cursive,serif", "body": "'Songti SC','PingFang SC',sans-serif"}, {"id": "F10", "name": "10 极简无衬｜口播大字", "title": "'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif", "body": "'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif"}];
+  const ATLAS_DATA = __ATLAS_DATA_JSON__;
+  const COVER_B64 = "__COVER_IMAGE_B64__";
+  const PAGES = ATLAS_DATA.pages || [];
+
+  const qs = new URLSearchParams(location.search);
+  const state = {
+    page: Math.max(0, Math.min(PAGES.length - 1, (parseInt(qs.get('page'), 10) || 1) - 1)),
+    step: parseInt(qs.get('step'), 10) || 0,
+    themeId: qs.get('theme') || (ATLAS_DATA.meta && ATLAS_DATA.meta.default_theme) || 'R01',
+    fontId: qs.get('font') || (ATLAS_DATA.meta && ATLAS_DATA.meta.default_font) || 'F01',
+    aspect: qs.get('aspect') || (ATLAS_DATA.meta && ATLAS_DATA.meta.default_aspect) || 'a4',
+    duration: 8,
+    playing: false,
+    timer: null,
+    rafId: null,
+    resizeObs: null,
+    t0: performance.now(),
+  };
+
+  const els = {
+    sheet: document.getElementById('sheet'),
+    stage: document.getElementById('stage'),
+    btnPlay: document.getElementById('btnPlay'),
+    btnReplay: document.getElementById('btnReplay'),
+    btnPrev: document.getElementById('btnPrev'),
+    btnNext: document.getElementById('btnNext'),
+    pageGrid: document.getElementById('pageGrid'),
+    durMinus: document.getElementById('durMinus'),
+    durPlus: document.getElementById('durPlus'),
+    durVal: document.getElementById('durVal'),
+    durPresets: document.querySelectorAll('.dur-preset'),
+    aspectBtns: document.querySelectorAll('.aspect-btn'),
+    themeSel: document.getElementById('themeSelect'),
+    fontSel: document.getElementById('fontSelect'),
+    btnFs: document.getElementById('btnFs'),
+    fsToast: document.getElementById('fsToast'),
+  };
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getTheme() { return THEMES.find(t => t.id === state.themeId) || THEMES[0]; }
+  function getFont() { return FONTS.find(f => f.id === state.fontId) || FONTS[0]; }
+
+  function applyTheme() {
+    const t = getTheme();
+    const s = els.sheet.style;
+    s.setProperty('--paper', t.paper);
+    s.setProperty('--surface', t.surface);
+    s.setProperty('--card', t.card);
+    s.setProperty('--card-border', t.cardBorder);
+    s.setProperty('--ink', t.ink);
+    s.setProperty('--ink2', t.ink2);
+    s.setProperty('--ink-dim', t.inkDim);
+    s.setProperty('--accent', t.accent);
+    s.setProperty('--accent2', t.accent2);
+    s.setProperty('--accent3', t.accent3);
+    s.setProperty('--active-bg', t.activeBg);
+    s.setProperty('--active-fg', t.activeFg);
+    s.setProperty('--active-sub', t.activeSub);
+    s.setProperty('--active-border', t.activeBorder);
+    s.setProperty('--spine', t.spine);
+    if (els.themeSel) els.themeSel.value = t.id;
+  }
+
+  function applyFont() {
+    const f = getFont();
+    els.sheet.style.setProperty('--font-title', f.title);
+    els.sheet.style.setProperty('--font-body', f.body);
+    if (els.fontSel) els.fontSel.value = f.id;
+  }
+
+  function initControls() {
+    THEMES.forEach(t => {
+      const o = document.createElement('option');
+      o.value = t.id; o.textContent = t.name;
+      els.themeSel.appendChild(o);
+    });
+    FONTS.forEach(f => {
+      const o = document.createElement('option');
+      o.value = f.id; o.textContent = f.name;
+      els.fontSel.appendChild(o);
+    });
+    els.pageGrid.innerHTML = '';
+    PAGES.forEach((p, idx) => {
+      const b = document.createElement('button');
+      b.className = 'pg-btn';
+      b.textContent = p.num || String(idx + 1).padStart(2, '0');
+      b.onclick = () => goToPage(idx, true);
+      els.pageGrid.appendChild(b);
+    });
+
+    els.themeSel.onchange = () => { state.themeId = els.themeSel.value; applyTheme(); };
+    els.fontSel.onchange = () => { state.fontId = els.fontSel.value; applyFont(); };
+    els.btnPlay.onclick = togglePlay;
+    els.btnReplay.onclick = () => renderPage(state.page, false);
+    els.btnPrev.onclick = () => goToPage((state.page - 1 + PAGES.length) % PAGES.length, true);
+    els.btnNext.onclick = () => goToPage((state.page + 1) % PAGES.length, true);
+    els.durMinus.onclick = () => setDuration(Math.max(3, state.duration - 1));
+    els.durPlus.onclick = () => setDuration(Math.min(30, state.duration + 1));
+    els.durPresets.forEach(btn => {
+      btn.onclick = () => setDuration(parseInt(btn.dataset.dur, 10));
+    });
+    els.aspectBtns.forEach(btn => {
+      btn.onclick = () => {
+        state.aspect = btn.dataset.aspect;
+        els.sheet.dataset.aspect = state.aspect;
+        els.aspectBtns.forEach(x => x.classList.toggle('active', x.dataset.aspect === state.aspect));
+      };
+    });
+    els.sheet.dataset.aspect = state.aspect;
+    els.aspectBtns.forEach(x => x.classList.toggle('active', x.dataset.aspect === state.aspect));
+
+    els.btnFs.onclick = toggleFullscreen;
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) document.body.classList.remove('is-fs');
+    });
+    window.addEventListener('keydown', e => {
+      if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+      else if (e.key === 'ArrowRight') goToPage((state.page + 1) % PAGES.length, true);
+      else if (e.key === 'ArrowLeft') goToPage((state.page - 1 + PAGES.length) % PAGES.length, true);
+      else if (e.key === 'r' || e.key === 'R') renderPage(state.page, false);
+      else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+      else if (e.key === 'Escape' && document.body.classList.contains('is-fs')) exitFullscreen();
+    });
+    setDuration(state.duration);
+  }
+
+  function setDuration(sec) {
+    state.duration = sec;
+    els.durVal.textContent = sec + 's';
+    els.durPresets.forEach(b => b.classList.toggle('active', parseInt(b.dataset.dur, 10) === sec));
+    if (state.playing) { clearTimeout(state.timer); scheduleNextStep(); }
+  }
+
+  let toastTimer = null;
+  function showToast() {
+    els.fsToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.fsToast.classList.remove('show'), 2600);
+  }
+
+  function toggleFullscreen() {
+    if (document.body.classList.contains('is-fs')) { exitFullscreen(); return; }
+    document.body.classList.add('is-fs');
+    showToast();
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }
+
+  function exitFullscreen() {
+    document.body.classList.remove('is-fs');
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  function togglePlay() {
+    state.playing = !state.playing;
+    els.btnPlay.classList.toggle('playing', state.playing);
+    els.btnPlay.textContent = state.playing ? '⏸ 暂停播放' : '▶ 翻书播放';
+    clearTimeout(state.timer);
+    if (state.playing) scheduleNextStep();
+  }
+
+  function scheduleNextStep() {
+    if (!state.playing) return;
+    const p = PAGES[state.page];
+    const nSteps = Math.max(1, (p.steps || []).length);
+    const stepMs = Math.max(1200, Math.round((state.duration * 1000) / nSteps));
+    state.timer = setTimeout(() => {
+      if (!state.playing) return;
+      if (state.step + 1 < nSteps) {
+        setStep(state.step + 1);
+        scheduleNextStep();
+      } else {
+        goToPage((state.page + 1) % PAGES.length, true);
+        scheduleNextStep();
+      }
+    }, stepMs);
+  }
+
+  function goToPage(idx, withFlip) {
+    state.page = idx;
+    state.step = 0;
+    if (withFlip) {
+      els.sheet.classList.remove('flip-in');
+      els.sheet.classList.add('flip-out');
+      setTimeout(() => {
+        els.sheet.classList.remove('flip-out');
+        renderPage(idx, true);
+      }, 280);
+    } else {
+      renderPage(idx, false);
+    }
+  }
+
+  function updateSidebarPage() {
+    const btns = els.pageGrid.querySelectorAll('.pg-btn');
+    btns.forEach((b, i) => b.classList.toggle('active', i === state.page));
+  }
+
+  /* =====================================================================
+     DATA-DRIVEN DIAGRAM HTML BUILDER (12 TOPOLOGIES)
+     ===================================================================== */
+  function buildDiagramHTML(p) {
+    const type = p.diagram_type || 'mindmap';
+    const d = p.diagram_data || {};
+
+    if (type === 'mindmap') {
+      const root = d.root || { kicker: '核心主干', title: p.title };
+      const branches = d.branches || [];
+      const cycle = d.cycle || [];
+      const cClasses = ['', 'c2', 'c3'];
+      return `
+      <div class="p02-wrap">
+        <div class="p02-tree">
+          <div class="d-node p02-root d-anim" data-step="0" data-node="root" style="--enter-anim:nodeScalePop">
+            <div class="n-kicker">${esc(root.kicker || '核心主干')}</div>
+            <div class="n-title">${esc(root.title)}</div>
+          </div>
+          <div class="p02-branches">
+            ${branches.slice(0, 3).map((b, i) => `
+              <div class="d-node p02-branch d-anim" data-step="${i}" data-node="b${i+1}" style="--enter-anim:nodeSlideLeft">
+                <div class="n-kicker ${cClasses[i]}">${esc(b.kicker)}</div>
+                <div class="n-title">${esc(b.title)}</div>
+              </div>`).join('')}
+          </div>
+          <div class="p02-leaves">
+            ${branches.slice(0, 3).map((b, i) => `
+              <div class="p02-leaf-group">
+                ${(b.leaves || []).slice(0, 2).map((lf, j) => `
+                  <div class="d-node p02-leaf d-anim" data-step="${i}" data-node="l${i+1}${j===0?'a':'b'}"><span class="p02-dot ${cClasses[i]}"></span><span>${esc(lf)}</span></div>`).join('')}
+              </div>`).join('')}
+          </div>
+        </div>
+        ${cycle.length ? `
+        <div class="d-node p02-cycle d-anim" data-step="3" data-node="cycle">
+          ${cycle.slice(0, 5).map((c, i) => `<div class="p02-cstep" data-node="c${i+1}">${esc(c)}</div>`).join('')}
+        </div>` : ''}
+      </div>`;
+    }
+
+    if (type === 'fishbone') {
+      const causes = d.causes || [];
+      const spine = d.spine || {};
+      const head = d.head || {};
+      const systems = d.systems || [];
+      return `
+      <div class="p03-grid">
+        <div class="p03-top">
+          ${causes.slice(0, 2).map((c, i) => `
+            <div class="d-node d-anim" data-step="0" data-node="cause${i+1}" style="--enter-anim:nodeDropIn">
+              <div class="n-kicker">${esc(c.kicker)}</div>
+              <div class="n-title">${esc(c.title)}</div>
+              <div class="n-desc">${esc(c.desc)}</div>
+            </div>`).join('')}
+        </div>
+        <div class="p03-mid">
+          <div class="d-node p03-spine-box d-anim" data-step="1" data-node="spine" style="--enter-anim:nodeScalePop">
+            <div class="n-kicker c3">${esc(spine.kicker)}</div>
+            <div class="n-title">${esc(spine.title)}</div>
+          </div>
+          <div class="d-node p03-head-box d-anim" data-step="3" data-node="head" style="--enter-anim:nodeScalePop">
+            <div class="n-kicker c2">${esc(head.kicker)}</div>
+            <div class="n-title">${esc(head.title)}</div>
+          </div>
+        </div>
+        <div class="p03-bot">
+          ${systems.slice(0, 4).map((s, i) => `
+            <div class="d-node d-anim" data-step="2" data-node="sys${i+1}">
+              <div class="n-kicker c2">${esc(s.kicker)}</div>
+              <div class="n-desc">${esc(s.desc)}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    if (type === 'swimlane') {
+      const lanes = d.lanes || [];
+      let sIdx = 1;
+      const laneHTML = lanes.slice(0, 3).map((ln, li) => {
+        const items = ln.items || [];
+        const cardsHTML = items.map(it => {
+          const id = 's' + (sIdx++);
+          const st = it.step != null ? it.step : Math.min(3, li + (sIdx > 3 ? 1 : 0));
+          return `
+            <div class="d-node d-anim" data-step="${st}" data-node="${id}" style="--enter-anim:nodeSlideLeft">
+              <div class="n-title">${esc(it.title)}</div>
+              <div class="n-desc">${esc(it.desc)}</div>
+            </div>`;
+        }).join('');
+        return `
+        <div class="p04-lane l${li+1}">
+          <div class="p04-lane-tag">${esc(ln.tag)}</div>
+          ${items.length > 1 ? `<div class="p04-row-2">${cardsHTML}</div>` : cardsHTML}
+        </div>`;
+      }).join('');
+      return `
+      <div class="p04-lanes">
+        ${laneHTML}
+        ${d.loop_text ? `<div class="d-node p04-loop-bar d-anim" data-step="3" data-node="loop">${esc(d.loop_text)}</div>` : ''}
+      </div>`;
+    }
+
+    if (type === 'matrix_tree') {
+      const metrics = d.metrics || [];
+      const branches = d.branches || [];
+      const fillCls = ['', 'c3', 'c2'];
+      return `
+      <div class="p05-wrap">
+        <div class="p05-bars">
+          ${metrics.slice(0, 3).map((m, i) => `
+            <div class="d-node p05-metric d-anim" data-step="${i === 0 ? 0 : 1}" data-node="m${i+1}">
+              <div class="p05-m-top">
+                <span class="p05-m-name">${esc(m.name)}</span>
+                <div class="p05-track"><div class="p05-fill ${fillCls[i]}" style="width:${Math.max(15, Math.min(100, m.score || 80))}%"></div></div>
+              </div>
+              <div class="n-desc">${esc(m.desc)}</div>
+            </div>`).join('')}
+        </div>
+        <div class="p05-gate-row">
+          <div class="d-node p05-gate d-anim" data-step="2" data-node="gate" style="--enter-anim:nodeScalePop">
+            ${esc(d.gate_text || '◆ 关键分歧校验点')}
+          </div>
+        </div>
+        <div class="p05-branches">
+          ${branches.slice(0, 2).map((b, i) => `
+            <div class="d-node d-anim" data-step="${i === 0 ? 2 : 3}" data-node="yesNo${i+1}">
+              <div class="n-kicker ${i === 0 ? 'c2' : ''}">${esc(b.kicker)}</div>
+              <div class="n-title">${esc(b.title)}</div>
+              <div class="n-desc">${esc(b.desc)}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    if (type === 'radar_matrix') {
+      const axes = d.axes || [];
+      const bSteps = d.bottom_steps || [];
+      return `
+      <div class="p06-wrap">
+        <div class="p06-radar-box" id="p06RadarBox"></div>
+        <div class="p06-matrix">
+          ${axes.slice(0, 5).map((a, i) => `
+            <div class="d-node p06-row d-anim" data-step="${Math.min(3, i)}" data-node="r${i}">
+              <span class="n-title">${esc(a.label)}</span>
+              <span class="n-desc">${esc(a.desc)}</span>
+            </div>`).join('')}
+        </div>
+        ${bSteps.length ? `
+        <div class="p06-steps">
+          ${bSteps.slice(0, 3).map((st, i) => `<div class="d-node p06-step d-anim" data-step="3" data-node="st${i+1}">${esc(st)}</div>`).join('')}
+        </div>` : ''}
+      </div>`;
+    }
+
+    if (type === 'venn_funnel') {
+      const funnel = d.funnel || [];
+      const widths = [100, 94, 88, 82, 76];
+      const fSteps = [1, 1, 2, 2, 3];
+      return `
+      <div class="p07-wrap">
+        <div class="p07-venn-box" id="p07VennBox"></div>
+        <div class="p07-funnel">
+          ${funnel.slice(0, 5).map((f, i) => `
+            <div class="d-node p07-fbar d-anim" data-step="${fSteps[i]}" data-node="f${i+1}" style="width:${widths[i]}%">
+              <span class="f-left"><span class="f-num">${esc(f.num || String(i+1).padStart(2,'0'))}</span>${esc(f.title)}</span>
+              <span class="f-right">${esc(f.sub)}</span>
+            </div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    if (type === 'system_loop') {
+      const formula = d.formula || [];
+      const orbit = d.orbit || [];
+      const qsList = d.questions || [];
+      // Render orbit in 2x3 clockwise visual order: [0, 1, 2, 5, 4, 3]
+      const visualOrder = [0, 1, 2, 5, 4, 3];
+      const kickCls = ['', '', 'c2', 'c2', 'c3', 'c3'];
+      const stepMap = [1, 1, 1, 2, 2, 2];
+      return `
+      <div class="p08-wrap">
+        ${formula.length ? `
+        <div class="d-node p08-formula d-anim" data-step="0" data-node="formula">
+          ${formula.map(f => `<span class="p08-fchip">${esc(f)}</span>`).join('<span>×</span>')}
+        </div>` : ''}
+        <div class="p08-loop-grid">
+          ${visualOrder.map(idx => {
+            const o = orbit[idx];
+            if (!o) return '';
+            return `<div class="d-node p08-node d-anim" data-step="${stepMap[idx]}" data-node="o${idx+1}"><div class="n-kicker ${kickCls[idx]}">${esc(o.kicker)}</div><div class="n-desc">${esc(o.desc)}</div></div>`;
+          }).join('')}
+        </div>
+        ${qsList.length ? `
+        <div class="p08-qs">
+          ${qsList.slice(0, 3).map((q, i) => `<div class="d-node p08-q d-anim" data-step="3" data-node="q${i+1}"><div class="n-kicker ${i===1?'c2':(i===2?'c3':'')}">${esc(q.kicker)}</div><div class="n-title">${esc(q.title)}</div></div>`).join('')}
+        </div>` : ''}
+      </div>`;
+    }
+
+    if (type === 'sankey') {
+      const leftNodes = d.left_nodes || [];
+      const pillars = d.right_pillars || [];
+      const kickCls = ['', 'c2', 'c3'];
+      return `
+      <div class="p09-grid">
+        <div class="p09-left">
+          ${leftNodes.map((n, i) => `
+            <div class="d-node p09-tool g${(n.group || 0)+1} d-anim" data-step="${n.group || 0}" data-node="t${i+1}" data-group="${n.group || 0}">
+              <span class="t-name">${esc(n.name)}</span>
+              <span class="t-sub">${esc(n.sub)}</span>
+            </div>`).join('')}
+        </div>
+        <div class="p09-mid"></div>
+        <div class="p09-right">
+          ${pillars.slice(0, 3).map((pl, i) => `
+            <div class="d-node p09-pillar d-anim" data-step="${i}" data-node="p${i+1}">
+              <div class="n-kicker ${kickCls[i]}">${esc(pl.kicker)}</div>
+              <div class="n-title">${esc(pl.title)}</div>
+              <div class="n-desc">${esc(pl.desc)}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    if (type === 'quadrant') {
+      const quads = d.quadrants || [];
+      const kickCls = ['', 'c2', 'c3', ''];
+      return `
+      <div class="p11-wrap">
+        <div class="p11-axis-y">${esc(d.y_axis || '纵轴：影响维度 ↑')}</div>
+        <div class="p11-grid">
+          ${quads.slice(0, 4).map((q, i) => `
+            <div class="d-node p11-cell d-anim" data-step="${i}" data-node="qd${i+1}" style="--enter-anim:nodeScalePop">
+              <div>
+                <div class="n-kicker ${kickCls[i]}">${esc(q.kicker)}</div>
+                <div class="n-title">${esc(q.title)}</div>
+                <div class="n-desc">${esc(q.desc)}</div>
+              </div>
+              ${q.tag ? `<span class="p11-tag">${esc(q.tag)}</span>` : ''}
+            </div>`).join('')}
+        </div>
+        <div class="p11-axis-x">${esc(d.x_axis || '横轴：推进维度 →')}</div>
+      </div>`;
+    }
+
+    if (type === 'pyramid') {
+      const layers = d.layers || [];
+      const widths = [64, 76, 88, 100];
+      return `
+      <div class="p12-wrap">
+        ${layers.slice(0, 4).map((ly, i) => `
+          <div class="d-node p12-tier d-anim" data-step="${i}" data-node="py${i+1}" style="width:${widths[i]}%;--enter-anim:nodeDropIn">
+            <div class="p12-left">
+              <span class="p12-lvl">${esc(ly.level || 'L' + (i+1))}</span>
+              <span class="n-title">${esc(ly.title)}</span>
+            </div>
+            <div class="n-desc">${esc(ly.desc)}</div>
+          </div>`).join('')}
+        ${d.footer_note ? `<div class="d-node p12-note d-anim" data-step="3" data-node="pyNote">${esc(d.footer_note)}</div>` : ''}
+      </div>`;
+    }
+
+    // Default / roadmap
+    const cards = d.cards || [];
+    const gates = d.gates || [];
+    const kickCls = ['', 'c2', 'c3', ''];
+    return `
+    <div class="p10-wrap">
+      <div class="p10-grid">
+        ${cards.slice(0, 4).map((c, i) => `
+          <div class="d-node p10-card d-anim" data-step="${i}" data-node="w${i+1}">
+            <div>
+              <div class="n-kicker ${kickCls[i]}">${esc(c.kicker)}</div>
+              <div class="n-title">${esc(c.title)}</div>
+              <div class="n-desc">${esc(c.desc)}</div>
+            </div>
+            ${c.deliver ? `<span class="p10-deliver">${esc(c.deliver)}</span>` : ''}
+          </div>`).join('')}
+      </div>
+      ${gates.length ? `
+      <div class="p10-gates">
+        ${gates.slice(0, 3).map((g, i) => `<div class="d-node p10-gate d-anim" data-step="3" data-node="g${i+1}"><div class="n-kicker ${kickCls[i]}">${esc(g.kicker)}</div><div class="n-title">${esc(g.title)}</div><div class="n-desc">${esc(g.desc)}</div></div>`).join('')}
+      </div>` : ''}
+    </div>`;
+  }
+
+  /* =====================================================================
+     RENDER PAGE + ATTACH RETINA 1:1 PIXEL-LOCKED CANVAS MOTION ENGINE
+     ===================================================================== */
+  function renderPage(idx, flipIn) {
+    if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+    if (state.resizeObs) { state.resizeObs.disconnect(); state.resizeObs = null; }
+
+    const p = PAGES[idx];
+    const isCover = (p.diagram_type === 'cover_poster') || idx === 0;
+    const totalStr = String(PAGES.length).padStart(2, '0');
+    const numStr = p.num || String(idx + 1).padStart(2, '0');
+    updateSidebarPage();
+
+    const logoSVG = `
+      <div class="brand-inline">
+        <svg viewBox="0 0 28 28" fill="none">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M9 14H19M14 8.5V19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="19" cy="9" r="2.2" fill="#c93a2b"/>
+        </svg>
+        <span class="b-txt"><b>技域</b><i>JIYU · CRAFT DOMAIN</i></span>
+      </div>`;
+
+    if (isCover) {
+      const bgStyle = COVER_B64
+        ? `background-image:url('${COVER_B64}');`
+        : `background:radial-gradient(circle at 50% 62%, #241e18 0%, #111318 68%, #090a0d 100%);`;
+      els.sheet.innerHTML = `
+        <div class="page-wrap is-cover">
+          <div class="cover-bg" style="${bgStyle}"></div>
+          <div class="cover-scrim"></div>
+          <canvas class="cover-canvas" id="motionCanvas"></canvas>
+          <div class="cover-content">
+            <div class="p-header">
+              <div class="h-slogan">${esc(p.header)}</div>
+              <div class="h-right">${logoSVG}<span class="h-num">${numStr} / ${totalStr}</span></div>
+            </div>
+            <div class="cover-hero">
+              <div class="cover-kicker">${esc(p.kicker || '技域深度精读 · 书单知识图谱')}</div>
+              <h1 class="cover-title">${esc(p.title)}</h1>
+              <div class="cover-sub">${esc(p.subtitle || '')}</div>
+              <div class="cover-hook">${esc(p.hook)}</div>
+              ${p.audience ? `<div class="cover-audience">${esc(p.audience)}</div>` : ''}
+            </div>
+            <div class="cover-cards">
+              ${(p.steps || []).slice(0, 3).map((st, i) => `
+                <div class="cover-card d-anim" data-step="${i}" onclick="window.__setStep(${i})">
+                  <div class="c-lbl">${esc(st.label)}</div>
+                  <div class="c-txt">${esc(st.text)}</div>
+                </div>`).join('')}
+            </div>
+            <div class="p-footer">
+              <div class="f-left">${esc(p.footerLeft)}</div>
+              <div class="f-right">${esc(p.footerRight)}</div>
+            </div>
+          </div>
+        </div>`;
+    } else {
+      const steps = p.steps || [];
+      els.sheet.innerHTML = `
+        <div class="page-wrap">
+          <div class="p-header">
+            <div class="h-slogan">${esc(p.header)}</div>
+            <div class="h-right">${logoSVG}<span class="h-num">${numStr} / ${totalStr}</span></div>
+          </div>
+          <div class="p-title-block">
+            <div class="p-title-row">
+              <h1 class="p-title">${esc(p.title)}</h1>
+              <span class="p-badge">${esc(p.badge || p.diagram_type)}</span>
+            </div>
+            <div class="p-hook">${esc(p.hook)}</div>
+          </div>
+          <div class="diagram-stage" id="diagramStage">
+            <canvas class="diagram-canvas" id="motionCanvas"></canvas>
+            <div class="diagram-dom" id="diagramDom">${buildDiagramHTML(p)}</div>
+          </div>
+          <div class="narration-bar" id="narrationBar">
+            <div class="n-dots" id="nDots">
+              ${steps.map((st, i) => `<button class="n-dot" data-s="${i}" title="${esc(st.label)}">${i + 1}</button>`).join('')}
+            </div>
+            <div class="n-body">
+              <span class="n-label" id="nLabel"></span>
+              <span class="n-text" id="nText"></span>
+            </div>
+          </div>
+          <div class="p-footer">
+            <div class="f-left">${esc(p.footerLeft)}</div>
+            <div class="f-right">${esc(p.footerRight)}</div>
+          </div>
+        </div>`;
+
+      els.sheet.querySelectorAll('.n-dot').forEach(btn => {
+        btn.onclick = () => setStep(parseInt(btn.dataset.s, 10));
+      });
+      els.sheet.querySelectorAll('.d-node[data-step]').forEach(nd => {
+        nd.style.cursor = 'pointer';
+        nd.onclick = () => setStep(parseInt(nd.dataset.step, 10));
+      });
+    }
+
+    if (flipIn) {
+      els.sheet.classList.add('flip-in');
+      setTimeout(() => els.sheet.classList.remove('flip-in'), 520);
+    }
+
+    const animEls = els.sheet.querySelectorAll('.d-anim');
+    animEls.forEach((el, i) => {
+      el.style.animationDelay = (i * 55) + 'ms';
+      requestAnimationFrame(() => el.classList.add('is-entered'));
+    });
+
+    setStep(Math.min(state.step, Math.max(0, (p.steps || []).length - 1)));
+    startCanvasEngine(p, isCover);
+  }
+
+  function setStep(stepIdx) {
+    state.step = stepIdx;
+    const p = PAGES[state.page];
+    const st = (p.steps || [])[stepIdx] || (p.steps || [])[0];
+    const lbl = document.getElementById('nLabel');
+    const txt = document.getElementById('nText');
+    if (lbl && txt && st) {
+      lbl.textContent = st.label + '：';
+      txt.textContent = st.text;
+    }
+    els.sheet.querySelectorAll('.n-dot').forEach((d, i) => d.classList.toggle('active', i === stepIdx));
+    els.sheet.querySelectorAll('.d-node[data-step], .cover-card[data-step]').forEach(nd => {
+      const s = parseInt(nd.dataset.step, 10);
+      nd.classList.toggle('is-active', s === stepIdx);
+      nd.classList.toggle('is-dim', s !== stepIdx);
+    });
+  }
+  window.__setStep = setStep;
+
+  /* =====================================================================
+     RETINA 1:1 PIXEL-LOCKED CANVAS CONNECTOR & MOTION ENGINE
+     ===================================================================== */
+  function startCanvasEngine(page, isCover) {
+    const canvas = document.getElementById('motionCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const host = isCover ? canvas.parentElement : document.getElementById('diagramStage');
+    const type = isCover ? 'cover_poster' : (page.diagram_type || 'mindmap');
+    const d = page.diagram_data || {};
+
+    let W = 1, H = 1, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function syncSize() {
+      const rect = host.getBoundingClientRect();
+      W = Math.max(1, rect.width);
+      H = Math.max(1, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+      if (canvas.width !== pw || canvas.height !== ph) {
+        canvas.width = pw; canvas.height = ph;
+      }
+    }
+    syncSize();
+    state.resizeObs = new ResizeObserver(syncSize);
+    state.resizeObs.observe(host);
+
+    function getBox(name) {
+      const el = host.querySelector(`[data-node="${name}"]`);
+      if (!el) return null;
+      const hr = host.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      return {
+        x: er.left - hr.left, y: er.top - hr.top,
+        w: er.width, h: er.height,
+        cx: er.left - hr.left + er.width / 2,
+        cy: er.top - hr.top + er.height / 2,
+        r: er.right - hr.left, b: er.bottom - hr.top
+      };
+    }
+
+    function drawArrow(x1, y1, x2, y2, color, alpha, width, t, pulse) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const hl = 6.5;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - hl * Math.cos(ang - 0.42), y2 - hl * Math.sin(ang - 0.42));
+      ctx.lineTo(x2 - hl * Math.cos(ang + 0.42), y2 - hl * Math.sin(ang + 0.42));
+      ctx.closePath();
+      ctx.fill();
+
+      if (pulse) {
+        const u = (t * 0.55) % 1;
+        const px = x1 + (x2 - x1) * u;
+        const py = y1 + (y2 - y1) * u;
+        ctx.globalAlpha = 0.95;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawBezier(x1, y1, x2, y2, color, alpha, width, t, pulse) {
+      const mx = (x1 + x2) / 2;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.bezierCurveTo(mx, y1, mx, y2, x2, y2);
+      ctx.stroke();
+      if (pulse) {
+        const u = (t * 0.48) % 1;
+        const inv = 1 - u;
+        const px = inv*inv*inv*x1 + 3*inv*inv*u*mx + 3*inv*u*u*mx + u*u*u*x2;
+        const py = inv*inv*inv*y1 + 3*inv*inv*u*y1 + 3*inv*u*u*y2 + u*u*u*y2;
+        ctx.fillStyle = color;
+        ctx.globalAlpha = 0.95;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawFrame(now) {
+      const t = (now - state.t0) * 0.001;
+      const th = getTheme();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      if (type === 'cover_poster') {
+        const cx = W * 0.5, cy = H * 0.60;
+        const baseR = Math.min(W, H) * 0.23;
+        const radii = [baseR * 0.42, baseR * 0.68, baseR * 0.94, baseR * 1.18];
+        radii.forEach((rad, i) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * (i % 2 === 0 ? 0.14 : -0.11) + i * 0.7);
+          ctx.strokeStyle = i === 1 ? '#d95436' : '#e6b85c';
+          ctx.globalAlpha = i === state.step ? 0.85 : 0.34;
+          ctx.lineWidth = i === state.step ? 2.2 : 1.2;
+          ctx.beginPath();
+          ctx.arc(0, 0, rad, 0, Math.PI * 1.65);
+          ctx.stroke();
+          ctx.fillStyle = i === 1 ? '#f06a4a' : '#f7d488';
+          ctx.globalAlpha = 0.92;
+          ctx.beginPath();
+          ctx.arc(rad, 0, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+        const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, baseR * 0.45);
+        g.addColorStop(0, 'rgba(217, 84, 54, 0.42)');
+        g.addColorStop(1, 'rgba(217, 84, 54, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(cx, cy, baseR * 0.45, 0, Math.PI * 2); ctx.fill();
+      }
+      else if (type === 'mindmap') {
+        const root = getBox('root');
+        const bs = ['b1', 'b2', 'b3'].map(getBox);
+        const ls = [['l1a','l1b'], ['l2a','l2b'], ['l3a','l3b']].map(g => g.map(getBox));
+        const cols = [th.accent, th.accent2, th.accent3];
+        if (root) {
+          bs.forEach((b, i) => {
+            if (!b) return;
+            const act = state.step === i;
+            drawBezier(root.r, root.cy, b.x, b.cy, cols[i], act ? 0.92 : 0.35, act ? 2.4 : 1.4, t + i*0.3, act);
+            ls[i].forEach(l => {
+              if (l) drawBezier(b.r, b.cy, l.x, l.cy, cols[i], act ? 0.88 : 0.3, act ? 2.0 : 1.2, t + i*0.2, act);
+            });
+          });
+        }
+        const cs = ['c1','c2','c3','c4','c5'].map(getBox);
+        for (let i = 0; i < 4; i++) {
+          if (cs[i] && cs[i+1]) {
+            const act = state.step === 3;
+            drawArrow(cs[i].r + 1, cs[i].cy, cs[i+1].x - 1, cs[i+1].cy, th.accent, act ? 0.95 : 0.45, 1.8, t + i*0.25, act);
+          }
+        }
+      }
+      else if (type === 'fishbone') {
+        const c1 = getBox('cause1'), c2 = getBox('cause2'), sp = getBox('spine'), hd = getBox('head');
+        const syss = ['sys1','sys2','sys3','sys4'].map(getBox);
+        if (c1 && sp) drawArrow(c1.cx, c1.b + 2, sp.x + sp.w * 0.28, sp.y - 2, th.accent, state.step === 0 ? 0.95 : 0.42, 2.2, t, state.step === 0);
+        if (c2 && sp) drawArrow(c2.cx, c2.b + 2, sp.x + sp.w * 0.72, sp.y - 2, th.accent, state.step === 0 ? 0.95 : 0.42, 2.2, t + 0.3, state.step === 0);
+        if (sp && hd) drawArrow(sp.r + 3, sp.cy, hd.x - 3, hd.cy, th.accent3, state.step >= 1 ? 0.95 : 0.45, 2.8, t, state.step === 1 || state.step === 3);
+        syss.slice(0, 2).forEach((s, i) => {
+          if (s && sp) drawArrow(s.cx, s.y - 2, sp.x + sp.w * (i === 0 ? 0.32 : 0.74), sp.b + 2, th.accent2, state.step === 2 ? 0.95 : 0.4, 2.0, t + i*0.25, state.step === 2);
+        });
+      }
+      else if (type === 'swimlane') {
+        const s1 = getBox('s1'), s2 = getBox('s2'), s3 = getBox('s3'), s4 = getBox('s4'), s5 = getBox('s5');
+        if (s1 && s2) drawArrow(s2.cx, s1.b + 2, s2.cx, s2.y - 2, th.accent, state.step <= 1 ? 0.92 : 0.4, 2.0, t, state.step === 0 || state.step === 1);
+        if (s2 && s3) drawArrow(s2.r + 2, s2.cy, s3.x - 2, s3.cy, th.accent3, state.step === 2 ? 0.95 : 0.45, 2.2, t, state.step === 2);
+        if (s3 && s4) drawBezier(s3.cx, s3.b + 2, s4.cx, s4.y - 2, th.accent2, state.step === 3 ? 0.92 : 0.4, 1.8, t, state.step === 3);
+        if (s4 && s5) drawArrow(s4.r + 2, s4.cy, s5.x - 2, s5.cy, th.accent2, state.step === 3 ? 0.95 : 0.45, 2.2, t + 0.3, state.step === 3);
+      }
+      else if (type === 'matrix_tree') {
+        const m3 = getBox('m3'), gate = getBox('gate'), b1 = getBox('yesNo1'), b2 = getBox('yesNo2');
+        if (m3 && gate) drawArrow(gate.cx, m3.b + 2, gate.cx, gate.y - 2, th.accent, state.step <= 1 ? 0.9 : 0.45, 2.0, t, state.step === 1);
+        if (gate && b1) drawArrow(gate.x + gate.w * 0.25, gate.b + 2, b1.cx, b1.y - 2, th.accent2, state.step === 2 ? 0.95 : 0.42, 2.2, t, state.step === 2);
+        if (gate && b2) drawArrow(gate.x + gate.w * 0.75, gate.b + 2, b2.cx, b2.y - 2, th.accent, state.step === 3 ? 0.95 : 0.42, 2.2, t + 0.25, state.step === 3);
+      }
+      else if (type === 'radar_matrix') {
+        const rbox = host.querySelector('#p06RadarBox');
+        const axes = d.axes || [];
+        if (rbox && axes.length >= 3) {
+          const hr = host.getBoundingClientRect();
+          const rr = rbox.getBoundingClientRect();
+          const cx = rr.left - hr.left + rr.width / 2;
+          const cy = rr.top - hr.top + rr.height / 2 + 4;
+          const R = Math.min(rr.width, rr.height) * 0.34;
+          const n = Math.min(5, axes.length);
+          const activeIdx = Math.min(state.step, n - 1);
+
+          [0.35, 0.68, 1.0].forEach(lv => {
+            ctx.beginPath();
+            for (let i = 0; i < n; i++) {
+              const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+              const px = cx + Math.cos(a) * R * lv, py = cy + Math.sin(a) * R * lv;
+              i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = th.cardBorder; ctx.lineWidth = 1.1; ctx.stroke();
+          });
+
+          const breathe = 1 + Math.sin(t * 2.2) * 0.025;
+          ctx.beginPath();
+          for (let i = 0; i < n; i++) {
+            const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+            const v = axes[i].value || 0.8;
+            const px = cx + Math.cos(a) * R * v * breathe, py = cy + Math.sin(a) * R * v * breathe;
+            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = th.accent2; ctx.globalAlpha = 0.18; ctx.fill();
+          ctx.globalAlpha = 0.88; ctx.strokeStyle = th.accent2; ctx.lineWidth = 2.2; ctx.stroke();
+
+          ctx.globalAlpha = 1;
+          for (let i = 0; i < n; i++) {
+            const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+            const v = axes[i].value || 0.8;
+            const vx = cx + Math.cos(a) * R * v * breathe, vy = cy + Math.sin(a) * R * v * breathe;
+            const lx = cx + Math.cos(a) * (R + 22), ly = cy + Math.sin(a) * (R + 18);
+            const isAct = (i === activeIdx) || (state.step === 3 && i >= 3);
+            if (isAct) {
+              ctx.strokeStyle = th.accent; ctx.lineWidth = 2.6;
+              ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(vx, vy); ctx.stroke();
+            }
+            ctx.fillStyle = isAct ? th.accent : th.accent2;
+            ctx.beginPath(); ctx.arc(vx, vy, isAct ? 5.2 : 3.4, 0, Math.PI * 2); ctx.fill();
+            ctx.font = `700 ${Math.max(11, Math.min(13.5, R * 0.22))}px -apple-system, 'PingFang SC', sans-serif`;
+            ctx.fillStyle = isAct ? th.accent : th.ink;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(axes[i].label || '', lx, ly);
+          }
+        }
+      }
+      else if (type === 'venn_funnel') {
+        const vbox = host.querySelector('#p07VennBox');
+        const vc = d.venn_circles || ['维度A', '维度B', '维度C'];
+        const vCenter = d.venn_center || '核心交集';
+        if (vbox) {
+          const hr = host.getBoundingClientRect();
+          const vr = vbox.getBoundingClientRect();
+          const cx = vr.left - hr.left + vr.width / 2;
+          const cy = vr.top - hr.top + vr.height / 2 + 6;
+          const R = Math.min(vr.width * 0.22, vr.height * 0.31);
+          const off = R * 0.56;
+          const circles = [
+            { x: cx, y: cy - off * 0.86, label: vc[0] || '', lx: cx, ly: cy - off * 1.28, color: th.accent },
+            { x: cx - off, y: cy + off * 0.52, label: vc[1] || '', lx: cx - off * 1.48, ly: cy + off * 0.72, color: th.accent3 },
+            { x: cx + off, y: cy + off * 0.52, label: vc[2] || '', lx: cx + off * 1.48, ly: cy + off * 0.72, color: th.accent2 },
+          ];
+          const pulse = 1 + Math.sin(t * 2.0) * 0.025;
+          circles.forEach(c => {
+            ctx.save();
+            ctx.beginPath(); ctx.arc(c.x, c.y, R * pulse, 0, Math.PI * 2);
+            ctx.fillStyle = c.color; ctx.globalAlpha = state.step === 0 ? 0.22 : 0.14; ctx.fill();
+            ctx.globalAlpha = state.step === 0 ? 0.92 : 0.65;
+            ctx.strokeStyle = c.color; ctx.lineWidth = 2.4; ctx.stroke();
+            ctx.restore();
+          });
+          ctx.save();
+          ctx.beginPath(); ctx.arc(cx, cy + 2, R * 0.44, 0, Math.PI * 2);
+          ctx.fillStyle = th.activeBg; ctx.fill();
+          ctx.strokeStyle = th.activeBorder; ctx.lineWidth = 2; ctx.stroke();
+          ctx.font = `800 ${Math.max(11, Math.min(13.5, R * 0.26))}px -apple-system, 'PingFang SC', sans-serif`;
+          ctx.fillStyle = th.activeFg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(vCenter, cx, cy + 2);
+          ctx.restore();
+          circles.forEach(c => {
+            ctx.font = `700 ${Math.max(11, Math.min(13, R * 0.24))}px -apple-system, 'PingFang SC', sans-serif`;
+            ctx.fillStyle = th.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(c.label, c.lx, c.ly);
+          });
+        }
+      }
+      else if (type === 'system_loop') {
+        const o1 = getBox('o1'), o2 = getBox('o2'), o3 = getBox('o3');
+        const o4 = getBox('o4'), o5 = getBox('o5'), o6 = getBox('o6');
+        const c1 = th.accent, c2 = th.accent2, c3 = th.accent3;
+        if (o1 && o2) drawArrow(o1.r + 2, o1.cy, o2.x - 2, o2.cy, c1, state.step === 1 ? 0.95 : 0.42, 2.2, t, state.step === 1);
+        if (o2 && o3) drawArrow(o2.r + 2, o2.cy, o3.x - 2, o3.cy, c1, state.step === 1 ? 0.95 : 0.42, 2.2, t + 0.25, state.step === 1);
+        if (o3 && o4) drawArrow(o3.cx, o3.b + 2, o4.cx, o4.y - 2, c2, state.step >= 1 ? 0.92 : 0.42, 2.2, t + 0.5, state.step === 1 || state.step === 2);
+        if (o4 && o5) drawArrow(o4.x - 2, o4.cy, o5.r + 2, o5.cy, c3, state.step === 2 ? 0.95 : 0.42, 2.2, t, state.step === 2);
+        if (o5 && o6) drawArrow(o5.x - 2, o5.cy, o6.r + 2, o6.cy, c3, state.step === 2 ? 0.95 : 0.42, 2.2, t + 0.25, state.step === 2);
+        if (o6 && o1) drawArrow(o6.cx, o6.y - 2, o1.cx, o1.b + 2, c3, state.step >= 2 ? 0.9 : 0.4, 2.0, t + 0.5, state.step === 2);
+      }
+      else if (type === 'sankey') {
+        const leftNodes = d.left_nodes || [];
+        const cols = [th.accent, th.accent2, th.accent3];
+        leftNodes.forEach((n, i) => {
+          const grp = Math.min(2, n.group || 0);
+          const a = getBox('t' + (i + 1)), b = getBox('p' + (grp + 1));
+          if (!a || !b) return;
+          const act = state.step === grp;
+          const y2 = b.y + b.h * (0.28 + (i % 3) * 0.22);
+          drawBezier(a.r + 1, a.cy, b.x - 1, y2, cols[grp], act ? 0.72 : 0.22, act ? 5.5 : 3.2, t + i * 0.14, act);
+        });
+      }
+      else if (type === 'quadrant') {
+        const q1 = getBox('qd1'), q2 = getBox('qd2'), q3 = getBox('qd3'), q4 = getBox('qd4');
+        if (q1 && q2 && q3 && q4) {
+          const mx = (q1.r + q2.x) / 2;
+          const my = (q1.b + q3.y) / 2;
+          drawArrow(q3.x, my, q4.r, my, th.cardBorder, 0.75, 1.5, t, false);
+          drawArrow(mx, q3.b, mx, q1.y, th.cardBorder, 0.75, 1.5, t, false);
+        }
+      }
+      else if (type === 'pyramid') {
+        const p1 = getBox('py1'), p2 = getBox('py2'), p3 = getBox('py3'), p4 = getBox('py4');
+        [ [p4, p3, 2], [p3, p2, 1], [p2, p1, 0] ].forEach(([from, to, st]) => {
+          if (from && to) drawArrow(from.cx, from.y - 1, to.cx, to.b + 1, th.accent, state.step === st ? 0.95 : 0.4, 2.0, t, state.step === st);
+        });
+      }
+      else {
+        const w1 = getBox('w1'), w2 = getBox('w2'), w3 = getBox('w3'), w4 = getBox('w4');
+        if (w1 && w2) drawArrow(w1.r + 2, w1.cy, w2.x - 2, w2.cy, th.accent, state.step <= 1 ? 0.95 : 0.45, 2.2, t, state.step === 0 || state.step === 1);
+        if (w2 && w3) drawBezier(w2.cx, w2.b + 2, w3.cx, w3.y - 2, th.accent2, state.step === 2 ? 0.92 : 0.4, 1.8, t, state.step === 2);
+        if (w3 && w4) drawArrow(w3.r + 2, w3.cy, w4.x - 2, w4.cy, th.accent3, state.step === 3 ? 0.95 : 0.45, 2.2, t + 0.2, state.step === 3);
+      }
+
+      state.rafId = requestAnimationFrame(drawFrame);
+    }
+
+    state.rafId = requestAnimationFrame(drawFrame);
+  }
+
+  applyTheme();
+  applyFont();
+  initControls();
+  renderPage(state.page, false);
+})();
+</script>
+</body>
+</html>
