@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "assets": [
+    {
+      "id": "principles-html",
+      "title": "《原则》V5.1 黄金样例",
+      "kind": "html",
+      "category": "黄金样例",
+      "version": "V5.1",
+      "path": "examples/《原则》样例.html",
+      "description": "经确认的 10 页动态知识图谱离线 HTML，作为视觉和交互基准。",
+      "tags": [
+        "黄金样例",
+        "10页",
+        "离线HTML",
+        "Retina Canvas"
+      ]
+    },
+    {
+      "id": "principles-data",
+      "title": "《原则》结构化数据内核",
+      "kind": "json",
+      "category": "结构化数据",
+      "version": "V5.1",
+      "path": "examples/principles_data.json",
+      "description": "黄金样例对应的 atlas_data JSON。",
+      "tags": [
+        "JSON",
+        "Schema",
+        "atlas_data"
+      ]
+    },
+    {
+      "id": "atlas-template",
+      "title": "双层混合渲染模板",
+      "kind": "html-source",
+      "category": "工程模板",
+      "version": "V5.1",
+      "path": "templates/jiyu_book_atlas_v5.html",
+      "description": "DOM/CSS + Retina Canvas 参数化渲染模板。",
+      "tags": [
+        "模板",
+        "DOM/CSS",
+        "Canvas"
+      ]
+    },
+    {
+      "id": "atlas-schema",
+      "title": "Atlas JSON 强契约 Schema",
+      "kind": "json",
+      "category": "数据契约",
+      "version": "V5.1",
+      "path": "schemas/atlas_data.schema.json",
+      "description": "约束 meta、pages、12 种拓扑与来源边界。",
+      "tags": [
+        "JSON Schema",
+        "12拓扑"
+      ]
+    },
+    {
+      "id": "taxonomy",
+      "title": "8 大类 · 12 图型路由规范",
+      "kind": "markdown",
+      "category": "知识路由",
+      "version": "V5.1",
+      "path": "references/chart_style_taxonomy.md",
+      "description": "按知识关系选择拓扑，避免机械套版。",
+      "tags": [
+        "8大类",
+        "12拓扑",
+        "路由"
+      ]
+    },
+    {
+      "id": "compiler",
+      "title": "单源确定性编译器",
+      "kind": "python",
+      "category": "工程脚本",
+      "version": "V5.1",
+      "path": "scripts/compile_atlas.py",
+      "description": "Schema 校验、封面压缩注入、模板编译和离线 HTML 输出。",
+      "tags": [
+        "Python",
+        "编译器"
+      ]
+    },
+    {
+      "id": "verifier",
+      "title": "四道确定性门禁验证器",
+      "kind": "python",
+      "category": "质量验证",
+      "version": "V5.1",
+      "path": "scripts/verify_atlas.py",
+      "description": "来源边界、WCAG AAA、双层引擎和 Node.js 语法验证。",
+      "tags": [
+        "QA",
+        "Gate 1–4",
+        "WCAG AAA"
+      ]
+    },
+    {
+      "id": "engineering-baseline",
+      "title": "V5.1 工程基准说明",
+      "kind": "markdown",
+      "category": "工程文档",
+      "version": "V5.1",
+      "path": "docs/engineering-baseline-v5.1.md",
+      "description": "依据上传的 8 页工程指导书整理的工程基准摘要。",
+      "tags": [
+        "工程指导书",
+        "架构",
+        "QA"
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "V5.1 工程架构图",
+      "kind": "markdown",
+      "category": "工程架构",
+      "version": "V5.1",
+      "path": "docs/architecture-v5.1.md",
+      "description": "5 阶段工程链路与 V5.2 工作台双向交接 Mermaid 图。",
+      "tags": [
+        "架构图",
+        "流程",
+        "双向交接"
+      ]
+    },
+    {
+      "id": "start-prompt",
+      "title": "Skill 启动 Prompt",
+      "kind": "text",
+      "category": "工作流入口",
+      "version": "V5.2",
+      "path": "START_PROMPT.txt",
+      "description": "日常启动、路由、来源边界、编译验收和工作台回流。",
+      "tags": [
+        "启动词",
+        "Skill"
+      ]
+    },
+    {
+      "id": "gpt-instructions",
+      "title": "GPT Skill 系统指令",
+      "kind": "markdown",
+      "category": "Skill",
+      "version": "V5.2",
+      "path": "skills/gpt/GPT_SYSTEM_INSTRUCTIONS.md",
+      "description": "Custom GPT / Projects 使用的 V5.2 系统指令。",
+      "tags": [
+        "GPT",
+        "Skill",
+        "Instructions"
+      ]
+    },
+    {
+      "id": "plugin-skill",
+      "title": "ChatGPT 插件 Skill",
+      "kind": "markdown",
+      "category": "Plugin",
+      "version": "V5.2",
+      "path": "integrations/chatgpt-plugin/skills/jiyu-book-atlas/SKILL.md",
+      "description": "账号私有插件内的 jiyu-book-atlas Skill 源文件。",
+      "tags": [
+        "Plugin",
+        "Skill",
+        "GitHub"
+      ]
+    },
+    {
+      "id": "pages-workflow",
+      "title": "GitHub Pages 自动部署",
+      "kind": "yaml",
+      "category": "部署配置",
+      "version": "V5.2",
+      "path": ".github/workflows/deploy-pages.yml",
+      "description": "先运行四道门禁与工作台完整性检查，再发布 Pages。",
+      "tags": [
+        "GitHub Actions",
+        "Pages",
+        "CI"
+      ]
+    }
+  ]
+}
