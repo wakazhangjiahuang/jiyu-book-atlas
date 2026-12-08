@@ -57,7 +57,7 @@ footer{text-align:center;color:#8b96a0;font-size:9px;padding:22px 0}
 
 <section class="view" id="view-handoff"><div class="head"><div><h2>工作台 ↔ Skill 双向交接</h2><p>工作台导出结构化草稿；Skill 正式编译验收后，将结果重新导入。</p></div></div>
 <div class="handoff"><div class="box"><h3>01 · 工作台 → Skill</h3><p>导出 atlas-handoff.json，并将本轮一手原件一并交给 jiyu-book-atlas Skill。交接 JSON 是草稿，不是事实来源。</p><button class="action primary" id="handoffBtn">导出交接 JSON</button><button class="action" id="promptBtn">下载启动 Prompt</button></div>
-<div class="box"><h3>02 · Skill → 工作台</h3><p>多选导入 atlas-result.json、编译后的离线 HTML 或其他资产。</p><input id="imports" type="file" accept=".json,.html,.htm,.md,.txt,.py" multiple><div class="local" id="importStatus">尚未导入回传文件。</div><div class="local" id="localAssets"></div></div></div>
+<div class="box"><h3>02 · Skill → 工作台</h3><p>多选导入 atlas-result.json（artifact_type=jiyu-book-atlas-result）、编译后的离线 HTML 或其他资产。</p><input id="imports" type="file" accept=".json,.html,.htm,.md,.txt,.py" multiple><div class="local" id="importStatus">尚未导入回传文件。</div><div class="local" id="localAssets"></div></div></div>
 <div class="warn">浏览器本地导入和草稿保存在当前浏览器，不会自动写入 GitHub。需要持久同步时，由已授权的 GitHub Connector 执行；不得在前端保存 GitHub Token。</div></section>
 
 <section class="view" id="view-qa"><div class="head"><div><h2>工程验证与发布状态</h2><p>浏览器预检、正式编译门禁和 Pages 部署分开验收。</p></div></div>
