@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172632"><title>技域 JIYU · 动态知识图谱工作台</title>
+<style>
+:root{--bg:#f3f5f7;--ink:#17232e;--muted:#6c7885;--line:#e1e6eb;--blue:#285c83;--green:#2f6e55;--red:#b83b28}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.mark{background:#17232e;color:#fff;padding:10px 12px;border-radius:9px;font-weight:800;font-size:12px}.brand strong{font-size:16px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+a{color:var(--blue)}header a{border:1px solid var(--line);border-radius:8px;padding:9px 12px;text-decoration:none;font-size:11px;font-weight:700}
+.layout{display:grid;grid-template-columns:190px 1fr;max-width:1500px;margin:auto;min-height:calc(100vh - 72px)}
+nav{background:#fff;border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:7px}
+nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:8px;color:#536272;font-size:12px;font-weight:700;cursor:pointer}
+nav button.active,nav button:hover{background:#eaf1f6;color:#1f5278}
+nav .note{margin-top:auto;background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:10px;color:var(--muted);line-height:1.6}
+main{padding:25px;min-width:0}.hero{background:linear-gradient(110deg,#172632,#285a70);border-radius:15px;padding:23px 25px;color:#fff}
+.hero small{color:#c6d8e4;font-size:10px;letter-spacing:.12em;font-weight:800}.hero h1{font-size:23px;margin:9px 0}.hero p{font-size:11px;color:#d9e4eb;margin:0;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 20px}.stat,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:12px}.stat{padding:13px 15px}.stat b{font-size:22px}.stat span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.view{display:none}.view.active{display:block}.head{display:flex;align-items:end;justify-content:space-between;margin:0 0 13px;gap:10px}.head h2{font-size:18px;margin:0 0 4px}.head p{font-size:11px;color:var(--muted);margin:0}
+.toolbar{display:flex;gap:8px;margin-bottom:12px}.toolbar input,.toolbar select,.field input{border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px;font-size:11px}.toolbar input{flex:1;min-width:100px}
+button.action{border:1px solid var(--line);background:#fff;color:#2c4052;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:750;cursor:pointer}
+button.primary{background:#1b2d3a;border-color:#1b2d3a;color:#fff}
+.library{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.card{padding:13px;cursor:pointer}.card.selected,.card:hover{border-color:#8aa8bd;box-shadow:0 4px 15px #203f5612}.type{font-size:9px;font-weight:800;color:#5d7283;background:#eff3f6;padding:4px 6px;border-radius:5px}
+.card h3{font-size:12px;margin:10px 0 5px}.card p{font-size:10px;color:var(--muted);line-height:1.55;margin:0}.tags{font-size:9px;color:#687987;margin-top:9px}
+.panel{overflow:hidden}.panel h3{font-size:12px;margin:0}.panelhead{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}.panelbody{padding:14px}.meta{font-size:10px;color:var(--muted);line-height:1.7}
+.preview{margin-top:12px;border:1px solid var(--line);border-radius:8px;min-height:250px;overflow:hidden;background:#f8fafb}.preview iframe{width:100%;height:410px;border:0;background:white}.preview pre{white-space:pre-wrap;word-break:break-word;max-height:410px;overflow:auto;padding:12px;font-size:10px;line-height:1.5}
+textarea{width:100%;min-height:410px;resize:vertical;border:1px solid var(--line);border-radius:9px;padding:12px;background:#fbfcfd;font:11px/1.55 ui-monospace,Consolas,monospace}
+.editor{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.field{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.field label{font-size:10px;color:var(--muted)}.field input{width:100%;margin-top:4px}
+.pages{display:flex;flex-direction:column;gap:6px;max-height:470px;overflow:auto}.page{border:1px solid var(--line);border-radius:8px;padding:9px;font-size:10px}.page b{display:block;margin-bottom:3px}
+.handoff{display:grid;grid-template-columns:1fr 1fr;gap:12px}.box{padding:17px;background:#fff;border:1px solid var(--line);border-radius:12px}.box h3{font-size:13px;margin:0 0 7px}.box p{font-size:10px;color:var(--muted);line-height:1.6}.box input{font-size:10px;max-width:100%}
+.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.qa .box{padding:14px}.warn{background:#fff8eb;border-left:3px solid #ad7828;padding:11px;margin-top:12px;font-size:10px;line-height:1.6;color:#75521f}
+.local{font-size:10px;color:var(--muted);margin-top:10px;line-height:1.7}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172632;color:#fff;padding:9px 14px;border-radius:30px;font-size:10px;opacity:0;transition:.2s}.toast.show{opacity:1}
+footer{text-align:center;color:#8b96a0;font-size:9px;padding:22px 0}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:sticky;top:72px;z-index:4;flex-direction:row;overflow:auto;padding:7px;border-right:0;border-bottom:1px solid var(--line)}nav .note{display:none}nav button{white-space:nowrap;padding:9px}.library,.editor{grid-template-columns:1fr}}
+@media(max-width:600px){header{padding:0 12px}.brand strong{font-size:13px}.brand small{display:none}main{padding:13px}.hero h1{font-size:19px}.stats{grid-template-columns:repeat(2,1fr)}.grid,.handoff,.qa,.field{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}}
+</style></head><body>
+<header><div class="brand"><div class="mark">技域 · JIYU</div><div><strong>动态知识图谱工作台</strong><small>ASSET LIBRARY · LIVE PREVIEW · SKILL HANDOFF</small></div></div><a href="https://github.com/wakazhangjiahuang/jiyu-book-atlas" target="_blank" rel="noopener">GitHub 主库 ↗</a></header>
+<div class="layout"><nav>
+<button class="active" data-view="library">▦ 资产库</button><button data-view="editor">⌘ 数据编辑</button><button data-view="handoff">⇄ Skill 交接</button><button data-view="qa">✓ 工程验证</button>
+<div class="note"><b>工程边界</b><br>工作台负责检索、预览、编辑和交接。正式 HTML 编译与四道门禁由 Skill 调用仓库 Python 脚本完成。浏览器不保存 GitHub Token。</div>
+</nav><main>
+<section class="hero"><small>JIYU BOOK ATLAS · WORKBENCH V5.2</small><h1>让知识资产可检索、可编辑、可验证、可交接。</h1><p>以《原则》V5.1 确认版为黄金样例，将一手原件、结构化数据、12 图型路由、渲染模板与质检脚本组织成可持续维护的工作台。</p></section>
+<div class="stats"><div class="stat"><b id="assetCount">—</b><span>工程资产</span></div><div class="stat"><b>12</b><span>原生图型拓扑</span></div><div class="stat"><b>4</b><span>确定性质量门禁</span></div><div class="stat"><b>2-WAY</b><span>工作台 ↔ Skill</span></div></div>
+
+<section class="view active" id="view-library"><div class="head"><div><h2>工程资产库</h2><p>检索 HTML、JSON、模板、路由规范、编译器和验证脚本。</p></div><button class="action" id="refresh">刷新</button></div>
+<div class="toolbar"><input id="search" placeholder="搜索资产名称、用途、标签或路径…"><select id="filter"><option value="all">全部类型</option><option value="html">HTML</option><option value="json">JSON</option><option value="source">工程源码</option><option value="docs">文档规范</option></select></div>
+<div class="library"><div class="grid" id="assets"><div class="meta">正在读取注册表…</div></div><aside class="panel"><div class="panelhead"><h3 id="detailTitle">资产详情与预览</h3><span class="type" id="detailType">SELECT</span></div><div class="panelbody"><div class="meta" id="detailMeta">从左侧选择一项资产。</div><div class="actions"><button class="action primary" id="previewBtn" disabled>预览</button><button class="action" id="downloadBtn" disabled>下载</button><button class="action" id="editBtn" disabled>载入编辑器</button></div><div class="preview" id="preview"><div class="meta" style="padding:24px">选择资产后显示预览。</div></div></div></aside></div></section>
+
+<section class="view" id="view-editor"><div class="head"><div><h2>Atlas 数据编辑器</h2><p>编辑 JSON 内核；浏览器预检不替代正式 Schema 与四道门禁。</p></div></div>
+<div class="editor"><div class="panel"><div class="panelhead"><h3>结构化数据</h3><span class="type" id="editState">未载入</span></div><div class="panelbody">
+<div class="field"><label>书籍 / 主题<input id="book"></label><label>文档标题<input id="doc"></label><label>作者<input id="author"></label><label>来源摘要<input id="source"></label></div>
+<div class="actions"><button class="action" id="applyMeta">应用元数据</button><button class="action" id="format">格式化</button><button class="action" id="validate">结构预检</button><button class="action" id="reset">恢复黄金样例</button></div>
+<textarea id="json" spellcheck="false" placeholder="载入 JSON 后在此编辑…"></textarea>
+<div class="actions"><button class="action primary" id="exportJson">导出 atlas-data.json</button><button class="action" id="exportHandoff">导出 Skill 交接包</button></div><div class="meta" id="validation">尚未执行结构预检。</div></div></div>
+<div class="panel"><div class="panelhead"><h3>页面结构索引</h3><span class="type" id="pageCount">0 PAGES</span></div><div class="panelbody"><div class="pages" id="pages"></div></div></div></div></section>
+
+<section class="view" id="view-handoff"><div class="head"><div><h2>工作台 ↔ Skill 双向交接</h2><p>工作台导出结构化草稿；Skill 正式编译验收后，将结果重新导入。</p></div></div>
+<div class="handoff"><div class="box"><h3>01 · 工作台 → Skill</h3><p>导出 atlas-handoff.json，并将本轮一手原件一并交给 jiyu-book-atlas Skill。交接 JSON 是草稿，不是事实来源。</p><button class="action primary" id="handoffBtn">导出交接 JSON</button><button class="action" id="promptBtn">下载启动 Prompt</button></div>
+<div class="box"><h3>02 · Skill → 工作台</h3><p>多选导入 atlas-result.json、编译后的离线 HTML 或其他资产。</p><input id="imports" type="file" accept=".json,.html,.htm,.md,.txt,.py" multiple><div class="local" id="importStatus">尚未导入回传文件。</div><div class="local" id="localAssets"></div></div></div>
+<div class="warn">浏览器本地导入和草稿保存在当前浏览器，不会自动写入 GitHub。需要持久同步时，由已授权的 GitHub Connector 执行；不得在前端保存 GitHub Token。</div></section>
+
+<section class="view" id="view-qa"><div class="head"><div><h2>工程验证与发布状态</h2><p>浏览器预检、正式编译门禁和 Pages 部署分开验收。</p></div></div>
+<div class="qa"><div class="box"><h3>Gate 1 · Schema 与来源边界</h3><p>JSON 契约、页数、来源标注。</p></div><div class="box"><h3>Gate 2 · WCAG AAA</h3><p>10 套色板的常规卡片与高亮文本对比度。</p></div><div class="box"><h3>Gate 3 · 双层引擎与全屏</h3><p>零 CDN、DPR Canvas、DOM 锚点、纯净全屏、零截断。</p></div><div class="box"><h3>Gate 4 · Node.js 语法</h3><p>使用 vm.Script 检查完整内联 JavaScript。</p></div></div>
+<div class="warn">只有 Skill 实际运行 scripts/compile_atlas.py 和 scripts/verify_atlas.py 并回传真实日志，才能标记正式 PASS。工作台结构预检不等于四道门禁。</div>
+<div class="box" style="margin-top:12px"><h3>GitHub Pages 入口</h3><p><a href="https://wakazhangjiahuang.github.io/jiyu-book-atlas/" target="_blank">https://wakazhangjiahuang.github.io/jiyu-book-atlas/</a><br>若首次部署未自动启用，请在仓库 Settings → Pages 将 Source 设为 GitHub Actions。</p></div></section>
+<footer>JIYU · CRAFT DOMAIN ｜ V5.2 · STATIC GITHUB PAGES WORKBENCH</footer></main></div><div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),repo="https://github.com/wakazhangjiahuang/jiyu-book-atlas",store="jiyu-book-atlas-v52",draftKey=store+"-draft";
+const types=["cover_poster","mindmap","fishbone","swimlane","matrix_tree","radar_matrix","venn_funnel","system_loop","sankey","roadmap","quadrant","pyramid"];
+let registry=[],local=[],selected=null,data=null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=s=>{let t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000)};
+const save=(name,txt,mime="application/json")=>{let u=URL.createObjectURL(new Blob([txt],{type:mime})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),900)};
+const url=a=>a.path?"../"+a.path.split("/").map(encodeURIComponent).join("/"):null;
+const group=k=>k==="html"?"html":k==="json"?"json":["python","html-source","yaml"].includes(k)?"source":"docs";
+const label=k=>({html:"HTML",json:"JSON","html-source":"HTML TEMPLATE",markdown:"MARKDOWN",python:"PYTHON",yaml:"YAML",text:"TEXT"}[k]||String(k).toUpperCase());
+const all=()=>registry.concat(local);
+function show(view){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));}
+function setData(d){data=d;$("json").value=JSON.stringify(d,null,2);$("editState").textContent="已载入";let m=d.meta||{};$("book").value=m.book_title||"";$("doc").value=m.doc_title||"";$("author").value=m.author||"";$("source").value=m.source_summary||"";renderPages(d);try{localStorage.setItem(draftKey,JSON.stringify(d))}catch{}}
+function readData(){let d=JSON.parse($("json").value);return d}
+function renderPages(d){let p=d.pages||[];$("pageCount").textContent=p.length+" PAGES";$("pages").innerHTML=p.map(x=>'<div class="page"><b>P'+esc(x.num)+' · '+esc(x.title)+'</b>'+esc(x.diagram_type)+' · '+esc(x.badge||"")+'</div>').join("")||'<div class="meta">没有页面数据。</div>'}
+function check(d){let e=[];if(!d.meta)e.push("缺少 meta");["book_title","doc_title","source_summary"].forEach(k=>{if(!String(d.meta?.[k]||"").trim())e.push("meta."+k+" 不能为空")});if(!Array.isArray(d.pages)||d.pages.length<4||d.pages.length>16)e.push("pages 必须为 4–16 页");(d.pages||[]).forEach((p,i)=>{["num","diagram_type","badge","header","title","hook","footerLeft","footerRight","steps"].forEach(k=>{if(p[k]===undefined)e.push("第"+(i+1)+"页缺少 "+k)});if(p.diagram_type&&!types.includes(p.diagram_type))e.push("第"+(i+1)+"页拓扑无效");if(!Array.isArray(p.steps)||p.steps.length<2||p.steps.length>5)e.push("第"+(i+1)+"页 steps 必须为 2–5 项");if(!["【原书】","【原件】","【叙事】","【AI】","【引用】"].some(t=>String(p.footerRight||"").includes(t)))e.push("第"+(i+1)+"页缺少来源边界")});return {ok:e.length===0,errors:e}}
+function renderAssets(){let q=$("search").value.toLowerCase(),f=$("filter").value;let list=all().filter(a=>(!q||[a.title,a.description,a.path,(a.tags||[]).join(" ")].join(" ").toLowerCase().includes(q))&&(f==="all"||group(a.kind)===f));$("assetCount").textContent=all().length;$("assets").innerHTML=list.map(a=>'<article class="card '+(selected?.id===a.id?"selected":"")+'" data-id="'+esc(a.id)+'"><span class="type">'+label(a.kind)+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.description||"")+'</p><div class="tags">'+esc((a.tags||[]).join(" · "))+'</div></article>').join("")||'<div class="meta">没有匹配的资产。</div>';document.querySelectorAll(".card").forEach(c=>c.onclick=()=>select(c.dataset.id))}
+async function textOf(a){if(a.content!==undefined)return a.content;let r=await fetch(url(a));if(!r.ok)throw Error("读取失败 "+r.status);return await r.text()}
+async function preview(a){let box=$("preview");box.innerHTML="";try{if(a.kind==="html"){let f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts");if(a.content!==undefined)f.srcdoc=a.content;else f.src=url(a);box.appendChild(f)}else{let p=document.createElement("pre"),t=await textOf(a);if(a.kind==="json"){try{t=JSON.stringify(JSON.parse(t),null,2)}catch{}}p.textContent=t;box.appendChild(p)}}catch(e){box.textContent=e.message}}
+function select(id){selected=all().find(a=>a.id===id);renderAssets();if(!selected)return;$("detailTitle").textContent=selected.title;$("detailType").textContent=label(selected.kind);$("detailMeta").innerHTML="<b>分类：</b>"+esc(selected.category||"本地导入")+"<br><b>版本：</b>"+esc(selected.version||"—")+"<br><b>路径：</b>"+esc(selected.path||selected.filename||"浏览器本地")+"<br><b>说明：</b>"+esc(selected.description||"");["previewBtn","downloadBtn"].forEach(x=>$(x).disabled=false);$("editBtn").disabled=selected.kind!=="json";preview(selected)}
+async function loadJsonAsset(){try{let d=JSON.parse(await textOf(selected));setData(d);show("editor")}catch(e){toast(e.message)}}
+function handoff(){let d=readData(),v=check(d);$("validation").textContent=v.ok?"结构预检通过；正式门禁仍待 Skill 实跑。":v.errors.join("；");if(!v.ok){toast("结构预检未通过");return}let h={schema_version:"1.0",artifact_type:"jiyu-book-atlas-handoff",handoff_id:"jba-"+Date.now().toString(36),created_at:new Date().toISOString(),direction:"workbench_to_skill",project:{name:"jiyu-book-atlas",repository:repo,version:"5.2.0"},source_asset:{asset_id:selected?.id||"editor-draft",filename:selected?.path||"atlas-data.json",source_type:"workbench-draft"},atlas_data:d,notes:["交接数据是草稿，必须回到一手原件核验。"],preflight:{status:"PASS",scope:"browser-structural-only",formal_gates:"PENDING"}};save("atlas-handoff.json",JSON.stringify(h,null,2))}
+function prompt(){return "请启动 jiyu-book-atlas Skill，读取我上传的 atlas-handoff.json 与本轮一手原件。回到一手来源核验事实，按 12 种拓扑路由，使用 GitHub 主库 "+repo+" 中的 compile_atlas.py 和 verify_atlas.py。四道门禁全部 PASS 后交付离线 HTML、最终 atlas-data.json、atlas-result.json（含 atlas_data、源交接 ID、HTML SHA-256/字节数和 Gate 1–4 真实回执）及完整日志。不得绕过正式编译器；不得在网页或 Prompt 中保存 GitHub Token。"}
+async function imports(files){let n=0;for(let f of files){let c=await f.text(),ext=f.name.split(".").pop().toLowerCase(),kind=["html","htm"].includes(ext)?"html":ext==="json"?"json":ext==="py"?"python":ext==="md"?"markdown":"text",a={id:"local-"+Date.now()+"-"+n,title:f.name,filename:f.name,kind,category:"Skill 回传 / 本地导入",description:"从本地导入；尚未写入 GitHub。",tags:["本地导入",kind],content:c,source:"skill-return"};if(kind==="json"){try{let o=JSON.parse(c),d=o.atlas_data||o.data||(o.meta&&o.pages?o:null);if(d?.meta&&Array.isArray(d.pages)){setData(d);show("editor")}}catch(e){toast(f.name+" JSON 解析失败")}}local.unshift(a);n++}try{localStorage.setItem(store,JSON.stringify(local))}catch{}$("importStatus").textContent="已导入 "+n+" 个文件；可在资产库搜索本地导入项。";renderLocal()}
+function renderLocal(){$("localAssets").textContent=local.slice(0,10).map(a=>a.title+" · "+label(a.kind)).join("；")||"尚无本地回传资产。"}
+async function init(){try{local=JSON.parse(localStorage.getItem(store)||"[]")}catch{local=[]}try{let r=await fetch("./registry.json");if(!r.ok)throw Error("registry.json "+r.status);registry=(await r.json()).assets||[];renderAssets()}catch(e){$("assets").textContent="注册表读取失败，请从 GitHub Pages /workbench/ 打开。 "+e.message}try{let d=localStorage.getItem(draftKey);if(d)setData(JSON.parse(d));else{let r=await fetch("../examples/principles_data.json");if(r.ok)setData(await r.json())}}catch{}renderLocal()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
+$("search").oninput=renderAssets;$("filter").onchange=renderAssets;$("refresh").onclick=init;
+$("previewBtn").onclick=()=>selected&&preview(selected);$("downloadBtn").onclick=async()=>{try{save(selected.filename||selected.path.split("/").pop(),await textOf(selected),"text/plain")}catch(e){toast(e.message)}};
+$("editBtn").onclick=loadJsonAsset;
+$("format").onclick=()=>{try{setData(readData())}catch(e){toast(e.message)}};
+$("validate").onclick=()=>{try{let v=check(readData());$("validation").textContent=v.ok?"结构预检通过；正式门禁仍待 Skill 实跑。":v.errors.join("；")}catch(e){$("validation").textContent=e.message}};
+$("applyMeta").onclick=()=>{try{let d=readData();d.meta=d.meta||{};d.meta.book_title=$("book").value;d.meta.doc_title=$("doc").value;d.meta.author=$("author").value;d.meta.source_summary=$("source").value;setData(d)}catch(e){toast(e.message)}};
+$("reset").onclick=async()=>{let r=await fetch("../examples/principles_data.json");if(r.ok)setData(await r.json())};
+$("exportJson").onclick=()=>{try{save("atlas-data.json",JSON.stringify(readData(),null,2))}catch(e){toast(e.message)}};
+$("exportHandoff").onclick=handoff;$("handoffBtn").onclick=handoff;$("promptBtn").onclick=()=>save("jiyu-book-atlas-start-prompt.txt",prompt(),"text/plain");
+$("imports").onchange=e=>{if(e.target.files.length)imports([...e.target.files]);e.target.value=""};
+$("openGolden")?.addEventListener("click",()=>window.open("../examples/《原则》样例.html","_blank"));
+init();
+})();
+</script></body></html>
