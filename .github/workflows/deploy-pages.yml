@@ -1,0 +1,54 @@
+name: Deploy JIYU Book Atlas Workbench
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install JSON Schema validator
+        run: python -m pip install --upgrade pip jsonschema
+      - name: Verify golden sample (four gates)
+        run: |
+          python scripts/verify_atlas.py \
+            --html "examples/《原则》样例.html" \
+            --data "examples/principles_data.json" \
+            --schema "schemas/atlas_data.schema.json"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build asset registry
+        run: node scripts/build-registry.mjs
+      - name: Verify workbench integrity
+        run: node scripts/verify-workbench.mjs
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
