@@ -1,17 +1,31 @@
-请启动「技域动态知识图谱工作台 V5.1」，将本轮一手原件提纯并编译为离线交互式动态知识图谱 HTML。
+请启动「技域 JIYU · 动态知识图谱工作台 V5.2」，以本轮一手原件为事实依据，结合工作台导出的 atlas-handoff.json（如有），完成知识提纯、图型路由、确定性编译与验收。
 
 【本轮输入】
-- 一手原件｜{{在此粘贴书籍PDF/精读笔记/长文/网页原文或字幕}}
-- 封面参考图｜{{可选：上传原书封面或留空自动生成}}
-- 目标受众与用途｜{{例如：书单口播视频录屏 / 知识付费分享}}
-- 默认色板与字体｜{{自动判定，或指定 R01–R10 / F01–F10}}
+- 一手原件｜{{书籍 PDF / 原文 / 精读笔记 / 网页原文 / 字幕 / 文件}}
+- 工作台交接文件｜{{可选：atlas-handoff.json}}
+- 封面参考图｜{{可选}}
+- 目标受众与用途｜{{书单口播 / 知识分享 / 培训 / 研究 / 其他}}
+- GitHub 主库｜https://github.com/wakazhangjiahuang/jiyu-book-atlas
 
-【动工前先给三项核心判断】
-1. 全书/原件最核心的一条主线判断是什么（禁止流水账按目录抄写）；
-2. 逐页选用哪种图型拓扑（从 12 种内置拓扑中按内容本质路由），讲清哪组关系；
-3. 哪些属于【原书/原件】锚点、哪些属于【叙事】自述、哪些属于【AI】延伸建议。
+【先做三项判断】
+1. 核心主线与最值得可视化的决策逻辑；
+2. 每页从 12 种 diagram_type 中按知识关系路由，不机械套版；
+3. 严格区分【原书/原件】【叙事】【AI】来源边界，原文锚点必须能回到一手材料。
 
-【红线拦截】
-- 拿不到完整一手原文/字幕时立刻报 BLOCKED 要求补充，严禁用二手简介硬凑；
-- 严禁绕开 `scripts/compile_atlas.py` 手写 HTML，严禁在图中残留省略号截断；
-- 交付时必须附带 `scripts/verify_atlas.py` 四道门禁实跑回执（全部 PASS 方可交付）。
+【工程执行】
+- 先核验原件完整性；一手内容不足就报 BLOCKED，不得用二手简介补写。
+- 将 atlas-handoff.json 视为可编辑草稿，不视为事实来源；逐项回到原件核验。
+- 读取 GitHub 主库当前版本的 Schema、模板、编译器和验证器。
+- 使用 scripts/compile_atlas.py 编译；禁止绕过正式编译器手写最终 HTML。
+- 使用 scripts/verify_atlas.py 执行 Gate 1–4；必须全部 PASS 才能正式交付。
+- GitHub Connector 不可用或无权限时明确 BLOCKED，不索要或写入 PAT。
+
+【交付】
+1. 离线单文件 HTML；
+2. 最终 atlas-data.json；
+3. atlas-result.json：artifact_type=jiyu-book-atlas-result、direction=skill_to_workbench、包含 atlas_data、源交接 ID、HTML 文件名/大小/SHA-256 和四道门禁真实回执；
+4. 四道门禁完整日志；
+5. 仅在明确要求同步 GitHub 时，先检查远端分支与文件，再提交本轮批准的资产。
+
+【工作台回流】
+将 atlas-result.json 与编译 HTML 一并交付；两份文件可重新导入 GitHub Pages 工作台。
