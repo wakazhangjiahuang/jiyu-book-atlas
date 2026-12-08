@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jiyu-book-atlas",
+  "version": "5.2.0",
+  "description": "将一手资料提纯为可验证的动态知识图谱，连接 GitHub Pages 工作台完成资产检索、编辑、编译和双向交接。",
+  "author": {
+    "name": "技域 JIYU"
+  },
+  "repository": "https://github.com/wakazhangjiahuang/jiyu-book-atlas",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "技域动态知识图谱工作台",
+        "shortDescription": "一手资料提纯、图谱编译与验收",
+        "longDescription": "面向书籍精读、知识分享与口播录屏。按一手来源提纯知识，路由 12 种图型，编译离线 HTML 并运行四道确定性门禁。支持 GitHub Pages 工作台与 Skill 双向文件交接；GitHub 写入通过用户已授权的 Connector。",
+        "developerName": "技域 JIYU",
+        "category": "Education & Research",
+        "capabilities": [],
+        "defaultPrompt": "请启动技域动态知识图谱工作台，处理本轮一手原件，完成知识提纯、图型路由、离线 HTML 编译和四道门禁验收。"
+      }
+    }
+  }
+}
