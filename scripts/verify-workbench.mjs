@@ -14,7 +14,10 @@ if(hs.properties?.artifact_type?.const!=="jiyu-book-atlas-handoff")throw new Err
 const ids=new Set();
 for(const a of reg.assets){if(ids.has(a.id))throw new Error("duplicate asset id: "+a.id);ids.add(a.id);const f=path.resolve(root,a.path);if(!f.startsWith(root+path.sep)||!fs.existsSync(f))throw new Error("broken registry path: "+a.path);}
 const app=fs.readFileSync(path.join(root,"workbench/index.html"),"utf8");
-for(const marker of ["registry.json","atlas-handoff.json","jiyu-book-atlas-handoff","jiyu-book-atlas-result","verify_atlas.py","localStorage"])if(!app.includes(marker))throw new Error("workbench marker missing: "+marker);
+for(const marker of ["registry.json","atlas-handoff.json","jiyu-book-atlas-handoff","jiyu-book-atlas-result","verify_atlas.py","localStorage","id=\"view-golden\"","id=\"goldenFrame\"","id=\"openGolden\"","allowfullscreen","examples/《原则》样例.html"])if(!app.includes(marker))throw new Error("workbench marker missing: "+marker);
+const golden=fs.readFileSync(path.join(root,"examples/《原则》样例.html"),"utf8");
+if(!/^<!doctype html/i.test(golden.trim())||!golden.includes("</html>")||!golden.includes("<script"))throw new Error("golden sample is not a complete runnable HTML document");
+if(!reg.assets.some(a=>a.id==="principles-html"&&a.kind==="html"&&a.path==="examples/《原则》样例.html"))throw new Error("golden sample is not registered as an HTML preview asset");
 if(/<script[^>]+src=["']https?:\/\//i.test(app)||/<link[^>]+href=["']https?:\/\//i.test(app))throw new Error("external CDN reference found");
 if(!fs.readFileSync(path.join(root,"index.html"),"utf8").includes("workbench/"))throw new Error("root index does not route to workbench");
-console.log("[OK] Workbench verified: "+reg.assets.length+" registered assets, handoff contract, paths and offline dependencies.");
+console.log("[OK] Workbench verified: "+reg.assets.length+" registered assets, bidirectional handoff, embedded runnable golden HTML and offline dependencies.");
