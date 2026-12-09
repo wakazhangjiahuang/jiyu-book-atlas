@@ -35,6 +35,10 @@ if(!original.toString("utf8").trimStart().toLowerCase().startsWith("<!doctype ht
 if(!original.toString("utf8").includes("</html>"))throw new Error("golden sample closing HTML tag missing");
 if(!reg.assets.some(a=>a.id==="principles-html"&&a.kind==="html"&&a.path==="examples/principles-golden-sample.html"))throw new Error("golden sample is not registered on the ASCII-safe route");
 const app=fs.readFileSync(path.join(root,"workbench/index.html"),"utf8");
+const vm=await import("node:vm");
+const inlineScripts=[...app.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m=>m[1]);
+if(!inlineScripts.length)throw new Error("workbench inline script missing");
+for(let i=0;i<inlineScripts.length;i++)new vm.Script(inlineScripts[i],{filename:"workbench-inline-"+i+".js"});
 for(const marker of [
   "registry.json","atlas-handoff.json","jiyu-book-atlas-handoff","jiyu-book-atlas-result",
   "verify_atlas.py","localStorage",'id="view-golden"','id="goldenFrame"','id="openGolden"',
@@ -46,4 +50,4 @@ const landing=fs.readFileSync(path.join(root,"index.html"),"utf8");
 if(!landing.includes('href="workbench/"')||!landing.includes("principles-golden-sample.html"))throw new Error("root landing page links are incomplete");
 const readme=fs.readFileSync(path.join(root,"README.md"),"utf8");
 if(!readme.includes("https://wakazhangjiahuang.github.io/jiyu-book-atlas/")||!readme.includes("PAGES_SETUP.md"))throw new Error("README public entry or setup instructions missing");
-console.log("[OK] Workbench verified: "+reg.assets.length+" assets, stable IDs, capability metadata, ASCII golden alias, direct navigation, and handoff contract.");
+console.log("[OK] Workbench verified: "+reg.assets.length+" assets, inline JS syntax, stable IDs, capability metadata, ASCII golden alias, direct navigation, and handoff contract.");
