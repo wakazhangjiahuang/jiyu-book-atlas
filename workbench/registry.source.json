@@ -209,7 +209,7 @@
       "title": "Skill 启动 Prompt",
       "kind": "text",
       "category": "工作流入口",
-      "version": "V5.2.1",
+      "version": "V5.2.2",
       "path": "START_PROMPT.txt",
       "description": "日常启动、路由、来源边界、编译验收和工作台回流。",
       "tags": [
@@ -230,7 +230,7 @@
       "title": "GPT Skill 系统指令",
       "kind": "markdown",
       "category": "Skill",
-      "version": "V5.2.1",
+      "version": "V5.2.2",
       "path": "skills/gpt/GPT_SYSTEM_INSTRUCTIONS.md",
       "description": "Custom GPT / Projects 使用的 V5.2 系统指令。",
       "tags": [
@@ -274,7 +274,7 @@
       "title": "GitHub Pages 自动部署",
       "kind": "yaml",
       "category": "部署配置",
-      "version": "V5.2.1",
+      "version": "V5.2.2",
       "path": ".github/workflows/deploy-pages.yml",
       "description": "先运行四道门禁与工作台完整性检查，再发布 Pages。",
       "tags": [
