@@ -6,7 +6,7 @@
 - GitHub Pages 入口：https://wakazhangjiahuang.github.io/jiyu-book-atlas/
 - 工作台：https://wakazhangjiahuang.github.io/jiyu-book-atlas/workbench/
 - 《原则》独立 HTML 样例：https://wakazhangjiahuang.github.io/jiyu-book-atlas/examples/principles-golden-sample.html
-- 黄金样例：[examples/principles-golden-sample.html](examples/principles-golden-sample.html)
+- 黄金样例：[打开《原则》独立 HTML 页面](https://wakazhangjiahuang.github.io/jiyu-book-atlas/examples/principles-golden-sample.html) · [查看 GitHub 源文件](https://github.com/wakazhangjiahuang/jiyu-book-atlas/blob/main/examples/principles-golden-sample.html)
 
 工作台支持资产检索、HTML 预览、JSON/源码查看、Atlas JSON 编辑、结构预检、导出 Skill 交接文件，以及导入 Skill 回传的 JSON 和 HTML。V5.2.2 增加独立的「《原则》样例」页面，在工作台内嵌入完整可运行 HTML，并提供独立打开入口。
 
