@@ -19,7 +19,7 @@
       "implementation_status": "available",
       "preview_mode": "live-iframe",
       "preview_status": "runnable-html",
-      "test_status": "original and ASCII alias byte-identical; original HTML Gate 1–4 PASS; alias recheck scheduled in next Actions run",
+      "test_status": "PASS: original and ASCII alias are byte-identical; Gate 1–4 PASS on the alias; workbench registry and inline JavaScript verifier PASS",
       "operations": [
         "preview",
         "open",
