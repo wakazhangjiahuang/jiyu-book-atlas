@@ -26,7 +26,7 @@ for(const a of reg.assets){
   ids.add(a.id);
   const file=path.resolve(root,a.path);
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file))throw new Error("broken registry path: "+a.path);
-  if(!a.preview_mode||!a.preview_status||!a.implementation_status||!Array.isArray(a.operations))throw new Error("asset capability metadata incomplete: "+a.id);
+  if(!a.preview_mode||!a.preview_status||!a.implementation_status||!Array.isArray(a.operations)||!a.operations.includes("copy"))throw new Error("asset capability metadata incomplete: "+a.id);
 }
 const original=fs.readFileSync(path.join(root,"examples/《原则》样例.html"));
 const alias=fs.readFileSync(path.join(root,"examples/principles-golden-sample.html"));
@@ -42,7 +42,7 @@ for(let i=0;i<inlineScripts.length;i++)new vm.Script(inlineScripts[i],{filename:
 for(const marker of [
   "registry.json","atlas-handoff.json","jiyu-book-atlas-handoff","jiyu-book-atlas-result",
   "verify_atlas.py","localStorage",'id="view-golden"','id="goldenFrame"','id="openGolden"',
-  "allowfullscreen","categoryFilter","header-links","principles-golden-sample.html",
+  "allowfullscreen","categoryFilter","header-links","copyBtn","principles-golden-sample.html",
   "打开资产网页","查看源码"
 ])if(!app.includes(marker))throw new Error("workbench marker missing: "+marker);
 if(/<script[^>]+src=["']https?:\/\//i.test(app)||/<link[^>]+href=["']https?:\/\//i.test(app))throw new Error("external CDN reference found");
