@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project": "jiyu-book-atlas",
   "display_name": "技域动态知识图谱工作台",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "repository": "https://github.com/wakazhangjiahuang/jiyu-book-atlas",
   "default_branch": "main",
   "pages_entry": "workbench/",
