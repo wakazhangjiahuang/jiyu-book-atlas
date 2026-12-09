@@ -7,14 +7,23 @@
       "kind": "html",
       "category": "黄金样例",
       "version": "V5.1",
-      "path": "examples/《原则》样例.html",
-      "description": "经确认的 10 页动态知识图谱离线 HTML；工作台提供内嵌运行预览与独立打开入口。",
+      "path": "examples/principles-golden-sample.html",
+      "description": "经确认的 10 页动态知识图谱离线 HTML；ASCII 稳定入口，原中文文件名保留。工作台内嵌运行预览并提供独立打开。",
       "tags": [
         "黄金样例",
         "10页",
         "离线HTML",
         "内嵌预览",
         "Retina Canvas"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "live-iframe",
+      "preview_status": "runnable-html",
+      "test_status": "four-gates-pass-on-original-and-alias-pending-recheck",
+      "operations": [
+        "preview",
+        "open",
+        "download"
       ]
     },
     {
@@ -29,6 +38,16 @@
         "JSON",
         "Schema",
         "atlas_data"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "structured-json",
+      "preview_status": "structured-json-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "edit",
+        "download",
+        "export"
       ]
     },
     {
@@ -43,6 +62,14 @@
         "模板",
         "DOM/CSS",
         "Canvas"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "source-text",
+      "preview_status": "source-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "download"
       ]
     },
     {
@@ -56,6 +83,16 @@
       "tags": [
         "JSON Schema",
         "12拓扑"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "structured-json",
+      "preview_status": "structured-json-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "edit",
+        "download",
+        "export"
       ]
     },
     {
@@ -70,6 +107,14 @@
         "8大类",
         "12拓扑",
         "路由"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "source-text",
+      "preview_status": "source-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "download"
       ]
     },
     {
@@ -83,6 +128,14 @@
       "tags": [
         "Python",
         "编译器"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "source-text",
+      "preview_status": "source-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "download"
       ]
     },
     {
@@ -97,6 +150,14 @@
         "QA",
         "Gate 1–4",
         "WCAG AAA"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "source-text",
+      "preview_status": "source-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "download"
       ]
     },
     {
@@ -111,6 +172,14 @@
         "工程指导书",
         "架构",
         "QA"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "source-text",
+      "preview_status": "source-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "download"
       ]
     },
     {
@@ -125,6 +194,14 @@
         "架构图",
         "流程",
         "双向交接"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "source-text",
+      "preview_status": "source-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "download"
       ]
     },
     {
@@ -138,6 +215,14 @@
       "tags": [
         "启动词",
         "Skill"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "source-text",
+      "preview_status": "source-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "download"
       ]
     },
     {
@@ -152,6 +237,14 @@
         "GPT",
         "Skill",
         "Instructions"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "source-text",
+      "preview_status": "source-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "download"
       ]
     },
     {
@@ -166,6 +259,14 @@
         "Plugin",
         "Skill",
         "GitHub"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "source-text",
+      "preview_status": "source-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "download"
       ]
     },
     {
@@ -180,6 +281,14 @@
         "GitHub Actions",
         "Pages",
         "CI"
+      ],
+      "implementation_status": "available",
+      "preview_mode": "source-text",
+      "preview_status": "source-preview",
+      "test_status": "registered; runtime preview not separately browser-tested",
+      "operations": [
+        "preview",
+        "download"
       ]
     }
   ]
