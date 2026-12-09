@@ -159,7 +159,7 @@
       "title": "ChatGPT 插件 Skill",
       "kind": "markdown",
       "category": "Plugin",
-      "version": "V5.2.1",
+      "version": "V5.2.0",
       "path": "integrations/chatgpt-plugin/skills/jiyu-book-atlas/SKILL.md",
       "description": "账号私有插件内的 jiyu-book-atlas Skill 源文件。",
       "tags": [
