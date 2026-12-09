@@ -21,6 +21,7 @@
       "preview_status": "runnable-html",
       "test_status": "PASS: original and ASCII alias are byte-identical; Gate 1–4 PASS on the alias; workbench registry and inline JavaScript verifier PASS",
       "operations": [
+        "copy",
         "preview",
         "open",
         "download"
@@ -44,6 +45,7 @@
       "preview_status": "structured-json-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "edit",
         "download",
@@ -68,6 +70,7 @@
       "preview_status": "source-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "download"
       ]
@@ -89,6 +92,7 @@
       "preview_status": "structured-json-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "edit",
         "download",
@@ -113,6 +117,7 @@
       "preview_status": "source-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "download"
       ]
@@ -134,6 +139,7 @@
       "preview_status": "source-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "download"
       ]
@@ -156,6 +162,7 @@
       "preview_status": "source-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "download"
       ]
@@ -178,6 +185,7 @@
       "preview_status": "source-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "download"
       ]
@@ -200,6 +208,7 @@
       "preview_status": "source-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "download"
       ]
@@ -221,6 +230,7 @@
       "preview_status": "source-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "download"
       ]
@@ -243,6 +253,7 @@
       "preview_status": "source-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "download"
       ]
@@ -265,6 +276,7 @@
       "preview_status": "source-preview",
       "test_status": "registered; runtime preview not separately browser-tested",
       "operations": [
+        "copy",
         "preview",
         "download"
       ]
@@ -288,6 +300,7 @@
       "preview_status": "setup-guide",
       "test_status": "guide published in Pages artifact; deployment activation still requires repository owner",
       "operations": [
+        "copy",
         "preview",
         "download"
       ]
