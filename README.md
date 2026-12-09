@@ -1,12 +1,12 @@
-# 技域 JIYU｜动态知识图谱工作台 V5.2.1
+# 技域 JIYU｜动态知识图谱工作台 V5.2.2
 
 将书籍、报告、长文、网页原文和字幕等一手材料提纯为可验证、可录屏的离线动态知识图谱，并提供独立 GitHub Pages 交互工作台。
 
 ## 独立工作台
 - GitHub Pages 入口：https://wakazhangjiahuang.github.io/jiyu-book-atlas/
 - 工作台：https://wakazhangjiahuang.github.io/jiyu-book-atlas/workbench/
-- 《原则》独立 HTML 样例：https://wakazhangjiahuang.github.io/jiyu-book-atlas/examples/%E3%80%8A%E5%8E%9F%E5%88%99%E3%80%8B%E6%A0%B7%E4%BE%8B.html
-- 黄金样例：[examples/《原则》样例.html](examples/《原则》样例.html)
+- 《原则》独立 HTML 样例：https://wakazhangjiahuang.github.io/jiyu-book-atlas/examples/principles-golden-sample.html
+- 黄金样例：[examples/principles-golden-sample.html](examples/《原则》样例.html)
 
 工作台支持资产检索、HTML 预览、JSON/源码查看、Atlas JSON 编辑、结构预检、导出 Skill 交接文件，以及导入 Skill 回传的 JSON 和 HTML。V5.2.1 增加独立的「《原则》样例」页面，在工作台内嵌入完整可运行 HTML，并提供独立打开入口。
 
@@ -26,6 +26,12 @@
 GitHub Pages 是静态托管：浏览器本地草稿和导入资产不会自动写回仓库。需要持久化时，由已授权的 GitHub Connector 执行仓库同步；不得在前端保存 GitHub Token。
 
 注意：GitHub 仓库的 `blob` 文件页显示的是源码文本，不是 HTML 网页。请使用上面的 GitHub Pages 独立 HTML 链接或工作台「《原则》样例」标签查看渲染页面。
+
+## 发布入口
+- About → Website 应设置为：https://wakazhangjiahuang.github.io/jiyu-book-atlas/
+- 工作台顶部提供「工作台首页」「《原则》HTML 样例」「GitHub 主库」三个直接入口。
+- 《原则》另保留原中文文件名 examples/《原则》样例.html；公开访问优先使用 ASCII 路径，减少中文 URL 兼容问题。
+- 首次启用 Pages 与 About Website 的操作见 [PAGES_SETUP.md](PAGES_SETUP.md)。
 
 ## 本地验收
 ```bash
