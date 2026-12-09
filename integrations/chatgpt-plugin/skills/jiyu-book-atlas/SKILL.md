@@ -3,7 +3,7 @@ name: jiyu-book-atlas
 description: Use when the user wants to turn first-hand books, reports, long-form articles, web originals, transcripts, or reading notes into a source-traceable dynamic knowledge graph, compile an offline HTML atlas, use the JIYU GitHub Pages workbench, or sync validated assets to the jiyu-book-atlas repository.
 ---
 
-# 技域 JIYU · 动态知识图谱工作台 V5.2
+# 技域 JIYU · 动态知识图谱工作台 V5.2.2
 
 ## Canonical project
 - Repository: https://github.com/wakazhangjiahuang/jiyu-book-atlas
@@ -24,6 +24,12 @@ Before repository operations, inspect repository metadata, default branch, lates
 - 1:1 Retina DPR Canvas handles connector paths, arrows, pulses, radar and Venn graphics.
 - Preserve the three-layer separation: expression carrier, knowledge organization, data display.
 - Route each page by knowledge relationship. Supported diagram_type: cover_poster, mindmap, fishbone, swimlane, matrix_tree, radar_matrix, venn_funnel, system_loop, sankey, roadmap, quadrant, pyramid.
+
+## Public workbench and asset library
+- Root Pages entry: `https://wakazhangjiahuang.github.io/jiyu-book-atlas/`.
+- Workbench: `https://wakazhangjiahuang.github.io/jiyu-book-atlas/workbench/`.
+- Golden sample: `https://wakazhangjiahuang.github.io/jiyu-book-atlas/examples/principles-golden-sample.html`.
+- Before reporting the site as live, inspect the latest successful deployment and verify `has_pages=true`; README links alone do not prove deployment. Keep the root homepage, workbench header links, and repository About → Website aligned.
 
 ## Workbench handoff
 Workbench exports atlas-handoff.json:
