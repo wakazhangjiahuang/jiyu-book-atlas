@@ -19,7 +19,7 @@
       "implementation_status": "available",
       "preview_mode": "live-iframe",
       "preview_status": "runnable-html",
-      "test_status": "four-gates-pass-on-original-and-alias-pending-recheck",
+      "test_status": "original and ASCII alias byte-identical; original HTML Gate 1–4 PASS; alias recheck scheduled in next Actions run",
       "operations": [
         "preview",
         "open",
