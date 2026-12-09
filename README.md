@@ -32,5 +32,7 @@ node scripts/build-registry.mjs
 node scripts/verify-workbench.mjs
 ```
 
-## Pages
-仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。工作流会先验证黄金样例、构建资产注册表和验证工作台，再发布 Pages。
+## GitHub Pages 首次启用（一次性人工设置）
+当前 GitHub Actions 工作流负责构建、验收和部署，不尝试自动创建 Pages 站点。原因是 GitHub Actions 的内置令牌无法代替仓库管理员完成首次 Pages 站点创建。
+
+首次发布前，仓库管理员需要打开 Settings → Pages → Build and deployment，将 Source 设为 **GitHub Actions**。保存后，在 Actions 中运行 **Deploy JIYU Book Atlas Workbench**，或向 main 推送新提交。后续部署由工作流自动完成。
