@@ -11,7 +11,7 @@ GitHub Pages is static: local imports and drafts remain in the current browser. 
 
 ## Golden sample
 - The dedicated `《原则》样例` tab embeds `examples/principles-golden-sample.html` as a live HTML page.
-- The sample is also available as a standalone Pages route: `../examples/principles-golden-sample.html`.
+- Rendered standalone Pages sample: [open《原则》HTML](https://wakazhangjiahuang.github.io/jiyu-book-atlas/examples/principles-golden-sample.html). Source file: [GitHub blob](https://github.com/wakazhangjiahuang/jiyu-book-atlas/blob/main/examples/principles-golden-sample.html).
 - Do not use GitHub `blob` URLs to preview HTML; those pages show source code.
 
 
