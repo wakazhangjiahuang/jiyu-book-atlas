@@ -36,7 +36,7 @@ if(!original.toString("utf8").includes("</html>"))throw new Error("golden sample
 if(!reg.assets.some(a=>a.id==="principles-html"&&a.kind==="html"&&a.path==="examples/principles-golden-sample.html"))throw new Error("golden sample is not registered on the ASCII-safe route");
 const app=fs.readFileSync(path.join(root,"workbench/index.html"),"utf8");
 const vm=await import("node:vm");
-const inlineScripts=[...app.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m=>m[1]);
+const inlineScripts=[...app.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 if(!inlineScripts.length)throw new Error("workbench inline script missing");
 for(let i=0;i<inlineScripts.length;i++)new vm.Script(inlineScripts[i],{filename:"workbench-inline-"+i+".js"});
 for(const marker of [
