@@ -17,6 +17,6 @@ GitHub Pages is static: local imports and drafts remain in the current browser. 
 
 ## Public navigation and asset capabilities
 - The workbench header links directly to the root landing page, the standalone Principles HTML, and the GitHub repository.
-- Asset search supports keyword, category, and type filters. Asset detail exposes stable ID, implementation/preview/test status, a Pages preview link, and the GitHub source link.
+- Asset search supports keyword, category, and type filters. Asset details provide current-content copy/download actions. Asset detail exposes stable ID, implementation/preview/test status, a Pages preview link, and the GitHub source link.
 - The standalone Principles page uses the ASCII-safe route `../examples/principles-golden-sample.html`; the original Chinese filename remains in the repository for backward compatibility.
 - Only actions backed by a real file or current asset capability should be shown. HTML uses a live iframe preview; JSON uses the structured editor; source files are shown as text/source, not falsely marked as rendered previews.
