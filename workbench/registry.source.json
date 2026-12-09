@@ -8,11 +8,12 @@
       "category": "黄金样例",
       "version": "V5.1",
       "path": "examples/《原则》样例.html",
-      "description": "经确认的 10 页动态知识图谱离线 HTML，作为视觉和交互基准。",
+      "description": "经确认的 10 页动态知识图谱离线 HTML；工作台提供内嵌运行预览与独立打开入口。",
       "tags": [
         "黄金样例",
         "10页",
         "离线HTML",
+        "内嵌预览",
         "Retina Canvas"
       ]
     },
@@ -131,7 +132,7 @@
       "title": "Skill 启动 Prompt",
       "kind": "text",
       "category": "工作流入口",
-      "version": "V5.2",
+      "version": "V5.2.1",
       "path": "START_PROMPT.txt",
       "description": "日常启动、路由、来源边界、编译验收和工作台回流。",
       "tags": [
@@ -144,7 +145,7 @@
       "title": "GPT Skill 系统指令",
       "kind": "markdown",
       "category": "Skill",
-      "version": "V5.2",
+      "version": "V5.2.1",
       "path": "skills/gpt/GPT_SYSTEM_INSTRUCTIONS.md",
       "description": "Custom GPT / Projects 使用的 V5.2 系统指令。",
       "tags": [
@@ -158,7 +159,7 @@
       "title": "ChatGPT 插件 Skill",
       "kind": "markdown",
       "category": "Plugin",
-      "version": "V5.2",
+      "version": "V5.2.1",
       "path": "integrations/chatgpt-plugin/skills/jiyu-book-atlas/SKILL.md",
       "description": "账号私有插件内的 jiyu-book-atlas Skill 源文件。",
       "tags": [
@@ -172,7 +173,7 @@
       "title": "GitHub Pages 自动部署",
       "kind": "yaml",
       "category": "部署配置",
-      "version": "V5.2",
+      "version": "V5.2.1",
       "path": ".github/workflows/deploy-pages.yml",
       "description": "先运行四道门禁与工作台完整性检查，再发布 Pages。",
       "tags": [
