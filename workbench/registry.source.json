@@ -271,21 +271,22 @@
     },
     {
       "id": "pages-workflow",
-      "title": "GitHub Pages 自动部署",
-      "kind": "yaml",
+      "title": "GitHub Pages 部署与 About 设置指南",
+      "kind": "markdown",
       "category": "部署配置",
       "version": "V5.2.2",
-      "path": ".github/workflows/deploy-pages.yml",
-      "description": "先运行四道门禁与工作台完整性检查，再发布 Pages。",
+      "path": "PAGES_SETUP.md",
+      "description": "首次启用 GitHub Pages、配置仓库 About → Website、重跑部署及公开入口验收步骤。",
       "tags": [
-        "GitHub Actions",
-        "Pages",
-        "CI"
+        "GitHub Pages",
+        "About Website",
+        "部署",
+        "验收"
       ],
       "implementation_status": "available",
       "preview_mode": "source-text",
-      "preview_status": "source-preview",
-      "test_status": "registered; runtime preview not separately browser-tested",
+      "preview_status": "setup-guide",
+      "test_status": "guide published in Pages artifact; deployment activation still requires repository owner",
       "operations": [
         "preview",
         "download"
